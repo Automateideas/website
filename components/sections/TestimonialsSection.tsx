@@ -12,7 +12,7 @@ export default function TestimonialsSection() {
     <section className="testimonials-section">
       <div className="testimonials-header reveal">
         <div>
-          <div className="t-badge">{"\u2B50"} Client Stories</div>
+          <div className="t-badge">Client Stories</div>
           <h2 className="testimonials-h2">What Our Clients Say</h2>
         </div>
         <div className="testimonials-sub">

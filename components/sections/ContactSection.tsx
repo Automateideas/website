@@ -81,7 +81,7 @@ export default function ContactSection() {
       await axios.post("/api/contact-us", cleaned, {
         headers: { "Content-Type": "application/json" },
       });
-      addAlert("success", "Message sent! We'll get back to you soon.");
+      addAlert("success", "Message sent. We'll reply within one business day.");
       setFormData({ ...EMPTY_FORM });
     } catch (err) {
       if (axios.isAxiosError(err)) {

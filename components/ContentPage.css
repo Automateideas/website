@@ -39,7 +39,6 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 .cp-crumbs a:hover {
@@ -66,8 +65,7 @@
   font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent);
   margin-bottom: 1rem;
 }
@@ -165,7 +163,6 @@
   font-weight: 500;
   color: var(--muted);
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* ── Content ── */
@@ -291,8 +288,7 @@
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent);
   text-align: left;
   padding: 0.8rem 1rem;
@@ -470,8 +466,7 @@
   font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent);
 }
 .cp-card-title {

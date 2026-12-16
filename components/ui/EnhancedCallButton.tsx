@@ -7,10 +7,6 @@ export function EnhancedCallButton() {
     <>
       <div className="fcb-wrap">
         <div className="fcb-group">
-          {/* Pulse rings */}
-          <div className="fcb-ring" aria-hidden="true" />
-          <div className="fcb-ring" aria-hidden="true" />
-
           {/* Button */}
           <Link
             href="tel:+919625598603"

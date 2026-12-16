@@ -58,8 +58,8 @@ function EcosystemWheel() {
       <g className="ecs-ring-spin">
         <circle cx="320" cy="320" r="170" fill="none" stroke="url(#ecs-grad)" strokeWidth="2.4" strokeDasharray="8 14" strokeLinecap="round" />
       </g>
-      <g className="ecs-pulse-spin">
-        <circle className="ecs-pulse-dot" cx="320" cy="150" r="6" fill="#e8390e" />
+      <g className="ecs-node-ring">
+        <circle className="ecs-node-dot" cx="320" cy="150" r="6" fill="#e8390e" />
       </g>
 
       <circle cx="320" cy="320" r="120" fill="#fff" filter="url(#ecs-shadow-lg)" />

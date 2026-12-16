@@ -14,21 +14,6 @@
 
   .fcb-group { position: relative; display: inline-flex; }
 
-  /* pulse rings */
-  .fcb-ring {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    opacity: 0;
-    animation: fcb-pulse 2.4s cubic-bezier(0.4,0,0.6,1) infinite;
-  }
-  .fcb-ring:nth-child(2) { animation-delay: 0.8s; }
-  @keyframes fcb-pulse {
-    0%   { transform: scale(1);   opacity: 0.35; }
-    70%  { transform: scale(1.75); opacity: 0; }
-    100% { transform: scale(1.75); opacity: 0; }
-  }
-
   /* main button */
   .fcb-btn {
     position: relative; z-index: 1;
@@ -92,10 +77,8 @@
     width: 6px; height: 6px; border-radius: 50%;
     background: #4ade80;
     flex-shrink: 0;
-    box-shadow: 0 0 6px rgba(74,222,128,0.6);
-    animation: fcb-blink 1.5s ease-in-out infinite;
+
   }
-  @keyframes fcb-blink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
   .fcb-tooltip-sub {
     font-size: 0.68rem; color: rgba(255,255,255,0.4);
@@ -118,7 +101,5 @@
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .fcb-ring { animation: none !important; opacity: 0 !important; }
-    .fcb-tooltip-num::before { animation: none !important; }
     .fcb-btn svg { transition: none !important; }
   }

@@ -42,8 +42,7 @@
   font-family: var(--font-body);
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent);
   margin-bottom: 0.7rem;
 }
@@ -102,8 +101,7 @@
   font-size: 0.68rem;
   font-weight: 500;
   color: var(--muted);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 /* ── Body ── */
@@ -130,8 +128,7 @@
   font-family: var(--font-body);
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent);
   margin-bottom: 0.45rem;
 }
@@ -347,8 +344,7 @@
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent);
   text-align: left;
   padding: 0.7rem 0.9rem;

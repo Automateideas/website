@@ -83,8 +83,7 @@
 .ec-tag {
   font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--ec-accent);
   display: flex;
   align-items: center;
@@ -235,8 +234,7 @@
 .ec-modal-tag {
   font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--ec-accent);
   display: flex;
   align-items: center;

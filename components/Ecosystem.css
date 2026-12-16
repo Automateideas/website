@@ -30,10 +30,9 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent, #e8390e);
   margin-bottom: 1.25rem;
 }
@@ -46,10 +45,10 @@
 .ecs-heading {
   font-family: var(--font-display, "Syne", sans-serif);
   font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  color: #111827;
+  color: var(--ink, #0f0f0e);
   margin-bottom: 1.5rem;
 }
 .ecs-lead {
@@ -98,41 +97,5 @@
   user-select: none;
 }
 
-/* ── Rotating elements ── */
-.ecs-spoke {
-  transform-origin: 320px 320px;
-  animation: ecs-spin-slow 24s linear infinite;
-}
-.ecs-ring-spin {
-  transform-origin: 320px 320px;
-  animation: ecs-spin-slower 40s linear infinite;
-}
-.ecs-pulse-spin {
-  transform-origin: 320px 320px;
-  animation: ecs-spin 18s linear infinite;
-}
-.ecs-pulse-dot {
-  animation: ecs-pulse 2.4s ease-in-out infinite;
-}
-@keyframes ecs-spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes ecs-spin-slow {
-  to { transform: rotate(-360deg); }
-}
-@keyframes ecs-spin-slower {
-  to { transform: rotate(360deg); }
-}
-@keyframes ecs-pulse {
-  0%, 100% { opacity: 1; r: 6; }
-  50% { opacity: 0.55; r: 3; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ecs-spoke,
-  .ecs-ring-spin,
-  .ecs-pulse-spin,
-  .ecs-pulse-dot {
-    animation: none;
-  }
-}
+/* The wheel is decoration behind aria-hidden. Four loops running forever on
+   it signalled nothing and kept repainting; the artwork reads the same still. */

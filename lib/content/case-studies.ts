@@ -283,7 +283,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Focus", value: "Invoicing + GST + reporting" },
     ],
     stats: [
-      { label: "Month-end effort", value: "Seamless" },
+      { label: "GST fields", value: "Auto-filled" },
       { label: "Invoicing", value: "Automated" },
       { label: "Reports", value: "On time" },
     ],

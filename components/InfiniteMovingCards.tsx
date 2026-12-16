@@ -51,16 +51,6 @@ const cardStyles = `
     border-color: #e8390e;
   }
 
-  /* Stars */
-  .imc-stars {
-    display: flex;
-    gap: 0.2rem;
-    margin-bottom: 0.75rem;
-  }
-  .imc-star {
-    color: #c98a06;
-    font-size: 0.75rem;
-  }
 
   /* Quote text — DM Sans body font, matches .section-body */
   .imc-quote {
@@ -215,15 +205,6 @@ const InfiniteMovingCards = ({
                   height={58}
                   className="imc-logo"
                 />
-              </div>
-
-              {/* Stars */}
-              <div className="imc-stars" aria-label="5 stars">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="imc-star">
-                    ★
-                  </span>
-                ))}
               </div>
 
               {/* Quote */}

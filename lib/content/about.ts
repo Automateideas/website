@@ -18,7 +18,6 @@ export const aboutPage: ContentPageData = {
     { label: "Clients served", value: "50+" },
     { label: "Industries", value: "6+" },
     { label: "Custom built", value: "100%" },
-    { label: "Avg. rating", value: "5★" },
   ],
   missionVision: [
     {
@@ -101,7 +100,7 @@ export const aboutPage: ContentPageData = {
           "[[Vercha Jewels|/case-studies/vercha-jewels]] — stockouts and order mistakes eliminated with a live tracking dashboard.",
           "[[Copier World|/case-studies/copier-world]] — leads, tasks, and payments unified with Workspace + WhatsApp.",
           "[[Cranex Limited|/case-studies/cranex-limited]] — payroll and leave compliance automated end-to-end.",
-          "[[Dhanvi Diamonds|/case-studies/dhanvi-diamonds]] — month-end invoicing and GST chaos replaced with seamless flows.",
+          "[[Dhanvi Diamonds|/case-studies/dhanvi-diamonds]] — month-end invoicing and GST fields filled automatically.",
         ],
       },
     },

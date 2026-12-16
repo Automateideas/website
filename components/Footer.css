@@ -51,7 +51,7 @@
   .ft-cta-eyebrow {
     font-family: var(--font-body);
     font-size: 0.7rem; font-weight: 600;
-    letter-spacing: 0.14em; text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--accent2);
     margin-bottom: 0.5rem;
   }
@@ -154,7 +154,7 @@
   .ft-contact-label {
     font-family: var(--font-body);
     font-size: 0.65rem; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: rgba(255,255,255,0.28);
   }
   .ft-contact-value {
@@ -204,7 +204,7 @@
   .ft-col-label {
     font-family: var(--font-body);
     font-size: 0.65rem; font-weight: 600;
-    letter-spacing: 0.13em; text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: rgba(255,255,255,0.28);
     padding-bottom: 0.5rem;
     border-bottom: 1px solid rgba(255,255,255,0.06);
