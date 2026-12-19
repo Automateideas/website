@@ -1,43 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { Check, MessageCircle } from "lucide-react";
-import { customChips, whatsappPlans } from "@/lib/site-data";
-import MetaWhatsAppPricing from "@/components/sections/MetaWhatsAppPricing";
+import { MessageCircle } from "lucide-react";
+import { customChips } from "@/lib/site-data";
+
+/**
+ * Two WhatsApp routes, summarised.
+ *
+ * The full ladders used to run here: seven plan cards and a thirty-row feature
+ * table, half the words on the home page. Both now sit on the page for their
+ * own route, where a reader comparing tiers has already decided they want
+ * WhatsApp. What stays here is the one thing a first-time visitor needs — that
+ * there are two routes, what separates them, and where each one starts.
+ */
+const waRoutes = [
+  {
+    name: "Official Meta platform",
+    detail:
+      "Green-tick account and approved message templates. Meta bills its own per-conversation fee on top.",
+    from: "₹12,000",
+    href: "/whatsapp-business-api",
+  },
+  {
+    name: "Our custom API",
+    detail:
+      "No Meta approval queue and no per-conversation fee. Billed by message credits instead.",
+    from: "₹2,499",
+    href: "/whatsapp-automation-services",
+  },
+];
 
 export default function PricingSection() {
   return (
-    <>
-      <section id="pricing">
-        <div className="pr-hero">
-          <div className="pr-hero-inner reveal">
-            <div className="pr-eyebrow">
-              <span className="pr-eyebrow-bar" />
-              Transparent & Flexible
-            </div>
-            <h2 className="pr-hero-h1">
-              Simple, Honest <em>Pricing</em>
-            </h2>
-            <p className="pr-hero-sub">
-              Every project is unique. Our pricing reflects your requirements and
-              complexity {"\u2014"} no hidden fees, no surprises.
-            </p>
+    <section id="pricing">
+      <div className="pr-hero">
+        <div className="pr-hero-inner reveal">
+          <div className="pr-eyebrow">
+            <span className="pr-eyebrow-bar" />
+            Transparent &amp; flexible
           </div>
+          <h2 className="pr-hero-h1">
+            Simple, Honest <em>Pricing</em>
+          </h2>
+          <p className="pr-hero-sub">
+            Most work is quoted per project, because scope decides the price.
+            WhatsApp runs on fixed yearly plans.
+          </p>
         </div>
+      </div>
 
       <section className="pr-custom">
         <div className="pr-section-eyebrow pr-blue reveal">
           <span className="pr-section-eyebrow-bar pr-bar-blue" />
-          Project-Based Pricing
+          Project-based pricing
         </div>
         <div className="pr-custom-card reveal">
           <div>
-            <h2 className="pr-custom-h2">Custom Project Pricing</h2>
+            <h2 className="pr-custom-h2">Custom project pricing</h2>
             <p className="pr-custom-body">
-              Whether it's a small feature or a full-scale application, we offer
-              flexible pricing tailored to your requirements. Share your idea
-              and we'll provide a quote based on scope, timeline, and
-              complexity.
+              Automation, software and websites are quoted after a short call
+              about scope. You get a fixed figure before any work starts, so
+              there is nothing to reconcile at the end.
             </p>
             <div className="pr-chips">
               {customChips.map((chip) => (
@@ -48,106 +71,46 @@ export default function PricingSection() {
             </div>
             <a href="#contact" className="btn-primary">
               <MessageCircle />
-              Get a Custom Quote
+              Get a custom quote
             </a>
           </div>
           <div className="pr-orb" aria-hidden="true">
-            <div className="pr-orb-symbol">{"\u221E"}</div>
+            <div className="pr-orb-symbol">{"∞"}</div>
             <div className="pr-orb-label">Unlimited</div>
             <div className="pr-orb-sub">Possibilities</div>
           </div>
         </div>
       </section>
-      </section>
 
-      <MetaWhatsAppPricing />
-
-      <section className="pr-plans">
-        <div className="pr-plans-header">
-          <div className="reveal">
-            <div
-              className="pr-section-eyebrow pr-gold"
-              style={{ marginBottom: "1rem" }}
-            >
-              <span className="pr-section-eyebrow-bar pr-bar-gold" />
-              WhatsApp API Platform
-            </div>
-            <h2 className="pr-plans-h2">Custom WhatsApp API Pricing</h2>
-          </div>
-          <p className="pr-plans-sub reveal">
-            Fixed pricing for our WhatsApp API platform with enterprise-grade
-            features, reliable uptime, and priority support.
-          </p>
-          <Link href="/whatsapp-automation-services" className="pr-learn-more reveal">
-            Learn more about WhatsApp automation <span aria-hidden="true">→</span>
-          </Link>
+      <section className="pr-wa">
+        <div className="pr-section-eyebrow pr-gold reveal">
+          <span className="pr-section-eyebrow-bar pr-bar-gold" />
+          WhatsApp plans
         </div>
-        <div className="pr-plans-grid">
-          {whatsappPlans.map((plan, i) => {
-            const Icon = plan.icon;
-            const delayClass = ["reveal-d1", "reveal-d2", "reveal-d3"][i];
-            return (
-              <div
-                key={plan.id}
-                className={`pr-plan-card reveal ${delayClass} ${plan.popular ? "pr-popular" : ""}`}
-              >
-                {plan.badge && (
-                  <div className={`pr-badge ${plan.badgeClass}`}>
-                    {plan.badge}
-                  </div>
-                )}
-                <div className={`pr-plan-icon ${plan.iconClass}`}>
-                  <Icon aria-hidden="true" />
-                </div>
-                <div className="pr-plan-name">{plan.name}</div>
-                <div className="pr-plan-title">{plan.title}</div>
-                <div className="pr-plan-price">
-                  <span className="pr-price-amount">{plan.price}</span>
-                  <span
-                    className="pr-price-period"
-                    style={{ whiteSpace: "pre-line" }}
-                  >
-                    {plan.period}
-                  </span>
-                </div>
-                <div className="pr-credits">
-                  <div>
-                    <div className="pr-credits-num">{plan.credits}</div>
-                    <div className="pr-credits-label">Credits / year</div>
-                  </div>
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    style={{ color: "var(--muted)" }}
-                  >
-                    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
-                    <path d="M12 6v6l4 2" />
-                  </svg>
-                </div>
-                <ul className="pr-features">
-                  {plan.features.map((feat, j) => (
-                    <li key={j} className="pr-feature">
-                      <span className="pr-check">
-                        <Check aria-hidden="true" />
-                      </span>
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-                <a href="#contact" className={`pr-plan-btn ${plan.btnClass}`}>
-                  {plan.btnLabel}
-                </a>
+        <h2 className="pr-wa-h2 reveal">Two routes, priced differently</h2>
+        <div className="pr-wa-routes reveal">
+          {waRoutes.map((route) => (
+            <Link key={route.href} href={route.href} className="pr-wa-route">
+              <div className="pr-wa-route-main">
+                <div className="pr-wa-route-name">{route.name}</div>
+                <p className="pr-wa-route-detail">{route.detail}</p>
               </div>
-            );
-          })}
+              <div className="pr-wa-route-price">
+                <span className="pr-wa-route-from">from</span>
+                <span className="pr-wa-route-amount">{route.from}</span>
+                <span className="pr-wa-route-period">/ year</span>
+              </div>
+              <span className="pr-wa-route-go" aria-hidden="true">
+                {"→"}
+              </span>
+            </Link>
+          ))}
         </div>
+        <p className="pr-wa-note reveal">
+          Both exclude GST. Full plan ladders and the feature comparison sit on
+          each route&rsquo;s own page.
+        </p>
       </section>
-    </>
+    </section>
   );
 }

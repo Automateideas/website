@@ -8,6 +8,7 @@
     --ink2:    #38372f;
     --muted:   #7c7a72;
     --accent:  #e8390e;
+    --accent-ink: #d6330c;
     --accent2: #ff6b3d;
     --blue:    #1a56db;
     --gold:    #c98a06;
@@ -97,10 +98,10 @@
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--accent);
+    color: var(--accent-ink);
     margin-bottom: 2rem;
   }
   .hero-badge-dot {
@@ -244,7 +245,7 @@
     font-family: var(--font-body);
     font-size: 0.68rem;
     letter-spacing: 0.02em;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.58);
     white-space: nowrap;
     border-right: 1px solid rgba(255,255,255,0.07);
     font-weight: 500;
@@ -375,7 +376,7 @@
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.02em;
-    color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.58);
     margin-bottom: 1rem;
     display: flex; align-items: center; gap: 0.5rem;
   }
@@ -394,7 +395,7 @@
   .cta-body {
     font-family: var(--font-body);
     font-size: 0.92rem;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.58);
     line-height: 1.8;
     max-width: 440px;
     font-weight: 400;
@@ -809,6 +810,105 @@
     padding: 3.5rem 7vw 3rem;
     background: var(--white);
   }
+
+  /* ── WhatsApp routes summary ──────────────────────────────────────────────
+     Replaces seven plan cards and a thirty-row table that used to run here.
+     Two rows, one height, one gap: route, what separates it, where it starts. */
+  .pr-wa {
+    padding: 1rem 7vw 4rem;
+    background: var(--white);
+  }
+  .pr-wa-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin: 0.75rem 0 1.5rem;
+  }
+  .pr-wa-routes {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .pr-wa-route {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s ease;
+  }
+  .pr-wa-route + .pr-wa-route { border-top: 1px solid var(--border); }
+  .pr-wa-route:hover { background: var(--off); }
+  .pr-wa-route:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .pr-wa-route-name {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pr-wa-route-detail {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0.25rem 0 0;
+    max-width: 46ch;
+  }
+  .pr-wa-route-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pr-wa-route-from,
+  .pr-wa-route-period {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .pr-wa-route-amount {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  .pr-wa-route-go {
+    font-size: 1rem;
+    color: var(--muted);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .pr-wa-route:hover .pr-wa-route-go {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+  .pr-wa-note {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 1rem 0 0;
+  }
+  @media (max-width: 640px) {
+    .pr-wa-route {
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem 1rem;
+      padding: 1.25rem;
+    }
+    .pr-wa-route-main { grid-column: 1 / -1; }
+    .pr-wa-route-go { justify-self: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pr-wa-route,
+    .pr-wa-route-go { transition: none; }
+    .pr-wa-route:hover .pr-wa-route-go { transform: none; }
+  }
   .pr-section-eyebrow {
     display: flex; align-items: center; gap: 0.6rem;
     font-family: var(--font-body);
@@ -892,7 +992,7 @@
   }
   .pr-orb-sub {
     font-family: var(--font-body);
-    font-size: 0.7rem; color: rgba(255,255,255,0.4);
+    font-size: 0.7rem; color: rgba(255,255,255,0.58);
     margin-top: 0.1rem;
   }
 
@@ -919,14 +1019,6 @@
     font-size: 0.97rem; color: var(--muted);
     line-height: 1.85; font-weight: 400;
   }
-  .pr-learn-more {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    font-family: var(--font-body);
-    font-size: 0.85rem; font-weight: 600;
-    color: var(--accent); text-decoration: none;
-    margin-top: 1rem;
-  }
-  .pr-learn-more:hover { text-decoration: underline; }
   .pr-plans-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1770,7 +1862,11 @@
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
   }
-  .ct-contact-icon img { width: 22px !important; height: 22px !important; object-fit: contain; }
+  .ct-contact-icon img {
+    width: auto !important; height: auto !important;
+    max-width: 22px; max-height: 22px;
+    object-fit: contain;
+  }
   .ct-contact-label {
     font-family: var(--font-body);
     font-size: 0.68rem; font-weight: 600;

@@ -1,6 +1,20 @@
 import Link from "next/link";
 import type { ContentPageData } from "@/lib/content/types";
 import renderInline from "@/lib/renderInline";
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** "2026-09-10" -> "September 10, 2026", matching the legal pages. */
+function formatDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!m) return iso;
+  const month = MONTHS[Number(m[2]) - 1];
+  if (!month) return iso;
+  return `${month} ${Number(m[3])}, ${m[1]}`;
+}
 import "./ContentPage.css";
 
 export function Breadcrumbs({ items }: { items: ContentPageData["breadcrumbs"] }) {
@@ -45,7 +59,12 @@ export default function ContentPage({ data }: { data: ContentPageData }) {
               {data.author && (
                 <span className="cp-byline-author">{data.author.name}</span>
               )}
-              {data.publishedDate && <span>{data.publishedDate}</span>}
+              {data.publishedDate && (
+                <span>{formatDate(data.publishedDate)}</span>
+              )}
+              {data.updatedDate && data.updatedDate !== data.publishedDate && (
+                <span>Updated {formatDate(data.updatedDate)}</span>
+              )}
               {data.readTime && <span>{data.readTime} read</span>}
               {data.tags && data.tags.length > 0 && (
                 <span className="cp-byline-tags">

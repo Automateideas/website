@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { iconSize } from "@/lib/icon-size";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -150,8 +151,7 @@ export default function ContactSection() {
                     <Image
                       src={item.icon}
                       alt={item.label}
-                      width={22}
-                      height={22}
+                      {...iconSize(item.icon)}
                       unoptimized
                     />
                   </div>

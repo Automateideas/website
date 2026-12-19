@@ -179,10 +179,18 @@
     transform: translateY(-2px);
   }
   .ft-social-link img {
-    width: 22px !important; height: 22px !important;
+    width: auto !important; height: auto !important;
+    max-width: 22px; max-height: 22px;
     object-fit: contain; opacity: 0.9;
   }
   .ft-social-link:hover img { opacity: 1; }
+  /* Cap the box rather than forcing both sides: gmail is 512x399 and youtube
+     256x180, so a forced square squashes them and next/image warns about it. */
+  .ft-contact-icon img {
+    width: auto !important; height: auto !important;
+    max-width: 20px; max-height: 20px;
+    object-fit: contain;
+  }
 
   /* X (Twitter) brand mark is black — place it on a white badge so it stays visible on the dark footer */
   .ft-social-link-x {

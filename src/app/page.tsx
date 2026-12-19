@@ -1,7 +1,7 @@
-import RevealProvider from "@/components/sections/RevealProvider";
 import HeroSection from "@/components/sections/HeroSection";
 import WorkspaceSection from "@/components/sections/WorkspaceSection";
 import HomepageSections from "@/components/HomepageSections";
+import RevealProvider from "@/components/sections/RevealProvider";
 import { faqItems } from "@/lib/site-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://automateideas.in";

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { iconSize } from "@/lib/icon-size";
 import { openCookieSettings } from "@/lib/consent";
 import "./Footer.css";
 
@@ -135,8 +136,7 @@ function Footer() {
                   className="ft-contact-icon"
                   aria-hidden="true"
                   src={cp.icon}
-                  width={20}
-                  height={20}
+                  {...iconSize(cp.icon, 20)}
                   alt="Icons"
                 />
                 <div>
@@ -161,7 +161,7 @@ function Footer() {
                 }
                 aria-label={alt}
               >
-                <Image src={src} width={22} height={22} alt={alt} />
+                <Image src={src} {...iconSize(src)} alt={alt} />
               </Link>
             ))}
           </div>

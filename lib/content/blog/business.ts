@@ -13,7 +13,6 @@ export const businessArticles: BlogArticle[] = [
       "You don't automate everything at once — you automate where the hours and errors actually are. Here are the seven processes small businesses get the most ROI from, in the order we'd tackle them.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
     publishedDate: "2026-09-08",
-    updatedDate: "2026-09-11",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
     readTime: "9 min",
     tags: ["Automation", "Small Business", "Strategy"],

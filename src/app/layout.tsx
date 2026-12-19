@@ -14,6 +14,8 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { testimonials } from "@/lib/site-data";
 
+import { Agentation } from "agentation";
+
 const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -334,6 +336,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <Agentation endpoint="http://localhost:3000" />
       </body>
     </html>
   );

@@ -97,5 +97,35 @@
   user-select: none;
 }
 
-/* The wheel is decoration behind aria-hidden. Four loops running forever on
-   it signalled nothing and kept repainting; the artwork reads the same still. */
+/* ── Rotating elements ──
+   Restored at the owner request: the slow turn is the point of this graphic,
+   not filler. Kept behind a reduced-motion guard so it stops for anyone who
+   asks the OS for less animation. */
+.ecs-spoke {
+  transform-origin: 320px 320px;
+  animation: ecs-spin-slow 24s linear infinite;
+}
+.ecs-ring-spin {
+  transform-origin: 320px 320px;
+  animation: ecs-spin-slower 40s linear infinite;
+}
+.ecs-node-ring {
+  transform-origin: 320px 320px;
+  animation: ecs-spin 18s linear infinite;
+}
+.ecs-node-dot {
+  animation: ecs-pulse 2.4s ease-in-out infinite;
+}
+@keyframes ecs-spin        { to { transform: rotate(360deg); } }
+@keyframes ecs-spin-slow   { to { transform: rotate(-360deg); } }
+@keyframes ecs-spin-slower { to { transform: rotate(360deg); } }
+@keyframes ecs-pulse {
+  0%, 100% { opacity: 1; r: 6; }
+  50%      { opacity: 0.55; r: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecs-spoke,
+  .ecs-ring-spin,
+  .ecs-node-ring,
+  .ecs-node-dot { animation: none; }
+}
