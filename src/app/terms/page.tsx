@@ -25,7 +25,7 @@ export default function TermsPage() {
         {
           heading: "Scope of Services",
           paragraphs: [
-            "Automate Ideas provides business process automation services, including but not limited to Google Workspace and Apps Script automation, Google Sheets reporting and dashboards, WhatsApp Business API integration, CRM and lead management automation, and custom workflow design.",
+            "Automate Ideas provides business process automation services, including but not limited to Google Workspace and Apps Script automation, Google Sheets reporting and dashboards, WhatsApp Business API integration, CRM and lead management automation, custom software development, website development, and custom workflow design.",
             "Every project is delivered according to a specific scope agreed between us in writing. Any work outside that scope will be quoted separately.",
           ],
         },
@@ -51,9 +51,9 @@ export default function TermsPage() {
         {
           heading: "Intellectual Property",
           paragraphs: [
-            "Once the project is fully paid for, you own everything we deliver for it: the code, the sheets, the database and the documents. You may use it, change it, sell it or give it to another developer. You do not need our permission, and there is no licence fee.",
-            "Software made by others, such as Google Workspace, WhatsApp and open source libraries, stays under the terms of its own makers.",
-            "We may use the general skills and methods we learn in one project in our other work. This never includes your data or your confidential information.",
+            "Upon full payment, you own everything we deliver for your project, including the source code, spreadsheets, databases, and documentation. You may use, modify, sell, or transfer these deliverables without our permission, and no licence fee applies.",
+            "Third-party software, such as Google Workspace, WhatsApp, and open-source libraries, remains subject to the licence terms of its respective owners.",
+            "We may apply the general knowledge, skills, and methods gained during a project to our other work. This does not include your data or confidential information.",
           ],
         },
         {
@@ -87,7 +87,8 @@ export default function TermsPage() {
         {
           heading: "Termination",
           paragraphs: [
-            "Either party may end an engagement if a material breach is not resolved within a reasonable time of being notified. In the event of early termination, you will be invoiced for work completed up to that point, and we will hand over any deliverables that are owed to you and fully paid for.",
+            "You may cancel a WhatsApp plan at any time by contacting us in writing.",
+            "For project work, either party may end an engagement if a material breach is not resolved within a reasonable time of being notified. In the event of early termination, you will be invoiced for work completed up to that point, and we will hand over any deliverables that are owed to you and fully paid for.",
           ],
         },
         {
@@ -99,7 +100,7 @@ export default function TermsPage() {
         {
           heading: "Governing Law",
           paragraphs: [
-            "These terms are governed by the laws of India. Any disputes arising out of or in connection with these terms or our services shall be subject to the exclusive jurisdiction of the courts of Ghaziabad, Uttar Pradesh, India.",
+            "These terms are governed by the laws of India. If a dispute arises, both parties agree to first try to resolve it through good-faith discussion. If it cannot be resolved this way, it may be referred to a competent court in India.",
           ],
         },
         {
