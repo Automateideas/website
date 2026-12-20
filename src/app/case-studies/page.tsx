@@ -1,27 +1,22 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Stage from "@/components/home/Stage";
 import { ServiceHero, textLink } from "@/components/service/ServiceParts";
 import { caseStudies, caseStudiesIndexSection } from "@/lib/content/case-studies";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 import { testimonials } from "@/lib/site-data";
 
 const PATH = "/case-studies";
 const TITLE = "Business Automation Case Studies";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: TITLE,
   description: caseStudiesIndexSection.subtitle,
   keywords: caseStudiesIndexSection.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${TITLE} | Automate Ideas`,
-    description: caseStudiesIndexSection.subtitle,
-  },
-};
+  path: PATH,
+  card: "case-studies",
+});
 
 const jsonLd = pageJsonLd({
   type: "CollectionPage",

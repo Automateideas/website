@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Faq from "@/components/home/Faq";
 import Stage from "@/components/home/Stage";
@@ -12,29 +11,25 @@ import {
 import ApiPlans from "@/components/whatsapp/ApiPlans";
 import ChatDemo from "@/components/whatsapp/ChatDemo";
 import { whatsappApiPage } from "@/lib/content/services/whatsapp-api";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 const PATH = "/whatsapp-business-api";
 const TITLE = "WhatsApp Business API Setup & Pricing";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: TITLE,
   description: whatsappApiPage.subtitle,
   keywords: whatsappApiPage.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${TITLE} | Automate Ideas`,
-    description: whatsappApiPage.subtitle,
-  },
-};
+  path: PATH,
+  card: "whatsapp-api",
+});
 
 const jsonLd = pageJsonLd({
   type: "Service",
   data: whatsappApiPage,
   path: PATH,
-  image: "/automate-ideas-card.png",
+  image: "/cards/whatsapp-api.jpg",
   offersPrice: "12000",
 });
 

@@ -17,7 +17,7 @@ const TITLE = "Custom Software & Business Automation | Automate Ideas";
 const DESCRIPTION =
   "We build custom software, automate Google Workspace and connect the WhatsApp Business API for companies in India and abroad. Book a free call.";
 const CARD = {
-  url: "/automate-ideas-card.png",
+  url: "/cards/home.jpg",
   width: 1200,
   height: 630,
   alt: "Automate Ideas: custom software and business automation",

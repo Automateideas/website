@@ -1,25 +1,25 @@
-import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "Privacy Policy for Automate Ideas: how we collect, use, store, and protect your information when you use our website and services.",
-  alternates: { canonical: "/privacy-policy" },
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
       description="This policy explains what information we collect when you use our website or services, how we use it, and the choices you have over your data."
-      updatedDate="September 10, 2026"
+      updatedDate="December 20, 2026"
       sections={[
         {
           heading: "Introduction",
           paragraphs: [
             "Automate Ideas (\"we\", \"our\", \"us\") respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains what data we collect, why we collect it, how we use it, and the rights you have regarding it.",
-            "By using our website or engaging our services, you agree to the practices described in this policy. If you do not agree with any part of it, please discontinue use of our website and services.",
+            "Visiting our website does not mean that you agree to optional cookies. We ask for that separately, and you are free to say no.",
           ],
         },
         {
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
             "We only collect information that you choose to provide to us or that is necessary to deliver our services. This may include:",
             "Contact details such as your name, email address, phone number, company name, and designation, given when you contact us through our website, forms, email, phone, or WhatsApp.",
             "Project information such as details about your business, processes, or data that you share with us when scoping or delivering an automation project.",
-            "Usage information such as basic, non-identifiable details about how you interact with our website — for example pages visited and time spent — used to improve your experience.",
+            "Usage information such as basic, non-identifiable details about how you interact with our website — for example pages visited and time spent — used to improve your experience. We collect this only if you allow analytics.",
           ],
         },
         {
@@ -49,7 +49,9 @@ export default function PrivacyPolicyPage() {
           heading: "How We Share Your Information",
           paragraphs: [
             "We only share your information where it is needed to provide our services or where we are legally required to do so. This includes:",
-            "Service providers we work with to operate our business — such as communication, analytics, and hosting providers — who are bound by confidentiality obligations.",
+            "Service providers we work with to operate our business — such as communication, analytics, and hosting providers — who are bound by confidentiality obligations. At present these include Vercel, which hosts this website and counts visits, and Google, which we use for email, contact form records, meeting bookings, and analytics.",
+            "If you allow marketing cookies, advertising platforms such as Google and Meta.",
+            "Some of these providers may process data outside your country. When they do, we rely on the data protection terms they offer for such transfers.",
             "Platforms you ask us to integrate with, such as Google Workspace and WhatsApp Business API, which are accessed only to the extent needed to build and run your automations.",
             "Authorities or legal processes, when disclosure is required by law.",
           ],
@@ -70,14 +72,14 @@ export default function PrivacyPolicyPage() {
         {
           heading: "Your Rights",
           paragraphs: [
-            "You have rights under the DPDP Act, 2023 and GDPR where applicable. These include the right to access the personal information we hold about you, to correct or update inaccurate or incomplete information, to request deletion of your personal information, and to withdraw any consent you have previously given at any time, without affecting the lawfulness of processing carried out before the withdrawal.",
-            "To exercise any of these rights, contact us using the details below. We will respond within a reasonable time and in accordance with applicable law.",
+            "You have rights under the DPDP Act, 2023 and GDPR where applicable. These include the right to access the personal information we hold about you, to correct or update inaccurate or incomplete information, to request deletion of your personal information, and to withdraw any consent you have previously given at any time, without affecting the lawfulness of processing carried out before the withdrawal. Under the DPDP Act you may also name another person to use these rights for you if you die or cannot act yourself. Under the GDPR you may also object to or restrict processing, and ask for a copy of your data that you can move elsewhere.",
+            "To exercise any of these rights, contact us using the details below. We will respond within a reasonable time and in accordance with applicable law. If you are not satisfied with our answer, you may complain to the Data Protection Board of India or, in the EEA, to the data protection authority of your country.",
           ],
         },
         {
           heading: "Cookies and Consent",
           paragraphs: [
-            "Our website uses cookies and similar technologies. Strictly necessary cookies keep the site secure and functional and are always active. Analytics and advertising (marketing) cookies only run after you give your consent, which we request through our cookie banner before any optional cookies load. This follows the requirements of the DPDP Act, 2023 in India and the GDPR in the European Economic Area.",
+            "Our website uses cookies and similar technologies. Strictly necessary storage keeps the site secure and functional and is always active. This includes remembering your cookie answer in your browser. Analytics and advertising (marketing) cookies only run after you give your consent, which we request through our cookie banner before any optional cookies load. This follows the requirements of the DPDP Act, 2023 in India and the GDPR in the European Economic Area.",
             "You can control cookies through our cookie banner at any time using the \"Cookie Preferences\" link in the footer, or through your browser settings. Disabling analytics or marketing cookies will not affect access to the core features of the website.",
           ],
         },
@@ -90,7 +92,7 @@ export default function PrivacyPolicyPage() {
         {
           heading: "Children's Privacy",
           paragraphs: [
-            "Our website and services are intended for business use and are not directed to children. We do not knowingly collect personal information from children under the age of 13. If you believe a child has provided us with personal information, please contact us and we will delete it.",
+            "Our website and services are intended for business use and are not directed to children. We do not knowingly collect personal information from children under the age of 18. If you believe a child has provided us with personal information, please contact us and we will delete it.",
           ],
         },
         {

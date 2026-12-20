@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Faq from "@/components/home/Faq";
 import Stage from "@/components/home/Stage";
@@ -12,30 +11,26 @@ import {
 } from "@/components/service/ServiceParts";
 import FixTheSite from "@/components/website/FixTheSite";
 import { webDevelopmentPage } from "@/lib/content/services/web-development";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 const PATH = "/website-development";
 const TITLE = "Website Development Company in India";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: TITLE,
   description: webDevelopmentPage.subtitle,
   keywords: webDevelopmentPage.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${TITLE} | Automate Ideas`,
-    description: webDevelopmentPage.subtitle,
-  },
-};
+  path: PATH,
+  card: "website",
+});
 
 // Quoted per scope, so no numeric price and therefore no Offer node.
 const jsonLd = pageJsonLd({
   type: "Service",
   data: webDevelopmentPage,
   path: PATH,
-  image: "/automate-ideas-card.png",
+  image: "/cards/website.jpg",
 });
 
 const reasons = [

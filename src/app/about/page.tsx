@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Stage from "@/components/home/Stage";
@@ -9,23 +8,19 @@ import {
   textLink,
 } from "@/components/service/ServiceParts";
 import { aboutPage } from "@/lib/content/about";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 const PATH = "/about";
 const TITLE = "About Automate Ideas, a Custom Software Team in India";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
+export const metadata = pageMetadata({
+  title: TITLE,
   description: aboutPage.subtitle,
   keywords: aboutPage.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: TITLE,
-    description: aboutPage.subtitle,
-  },
-};
+  path: PATH,
+  card: "about",
+});
 
 const jsonLd = pageJsonLd({
   type: "AboutPage",

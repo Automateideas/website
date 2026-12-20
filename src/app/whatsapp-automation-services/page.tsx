@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Faq from "@/components/home/Faq";
 import Stage from "@/components/home/Stage";
@@ -13,28 +12,24 @@ import {
 import CampaignDemo from "@/components/whatsapp/CampaignDemo";
 import CreditPlans from "@/components/whatsapp/CreditPlans";
 import { whatsappAutoPage } from "@/lib/content/services/whatsapp-auto";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 const PATH = "/whatsapp-automation-services";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: whatsappAutoPage.title,
   description: whatsappAutoPage.subtitle,
   keywords: whatsappAutoPage.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${whatsappAutoPage.title} | Automate Ideas`,
-    description: whatsappAutoPage.subtitle,
-  },
-};
+  path: PATH,
+  card: "whatsapp-automation",
+});
 
 const jsonLd = pageJsonLd({
   type: "Service",
   data: whatsappAutoPage,
   path: PATH,
-  image: "/automate-ideas-card.png",
+  image: "/cards/whatsapp-automation.jpg",
   offersPrice: "2499",
 });
 

@@ -92,7 +92,7 @@ export const appsScriptArticles: BlogArticle[] = [
     eyebrow: "Google Apps Script",
     title: "12 Google Apps Script automation examples for your business",
     subtitle:
-      "From auto-generated invoices to attendance trackers and manager alerts: here are twelve Google Apps Script automations that remove real, daily busywork for small and mid-size businesses.",
+      "Twelve Google Apps Script automations that remove daily busywork, from auto-generated invoices to attendance trackers and manager alerts.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
     publishedDate: "2026-10-23",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },

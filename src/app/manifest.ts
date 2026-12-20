@@ -2,17 +2,17 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Automate Ideas - Business Automation Services",
+    name: "Automate Ideas: custom software and business automation",
     short_name: "Automate Ideas",
     description:
-      "Automate your business processes with our expert solutions. Google Sheets, Apps Script, WhatsApp Business API, CRM and workflow automation.",
+      "We build custom software, automate Google Workspace and connect the WhatsApp Business API for companies in India and abroad.",
     id: "/",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#040817",
+    theme_color: "#040817",
     lang: "en",
     categories: ["business", "productivity", "utilities"],
     icons: [

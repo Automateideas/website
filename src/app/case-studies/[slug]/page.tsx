@@ -6,6 +6,7 @@ import Faq from "@/components/home/Faq";
 import Stage from "@/components/home/Stage";
 import { ServiceHero, ServiceScene, textLink } from "@/components/service/ServiceParts";
 import { caseStudies } from "@/lib/content/case-studies";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 import { testimonials } from "@/lib/site-data";
 
@@ -21,17 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((c) => c.slug === slug);
   if (!study) return {};
-  return {
+  return pageMetadata({
     title: study.title,
     description: study.subtitle,
-    alternates: { canonical: `/case-studies/${study.slug}` },
-    openGraph: {
-      type: "article",
-      url: `/case-studies/${study.slug}`,
-      title: `${study.title} | Automate Ideas`,
-      description: study.subtitle,
-    },
-  };
+    keywords: study.keywords,
+    path: `/case-studies/${study.slug}`,
+    card: study.slug,
+    openGraph: { type: "article" },
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -46,7 +44,7 @@ export default async function CaseStudyPage({ params }: Props) {
     type: "Article",
     data: study,
     path: `/case-studies/${study.slug}`,
-    image: "/automate-ideas-card.png",
+    image: `/cards/${study.slug}.jpg`,
   });
 
   return (

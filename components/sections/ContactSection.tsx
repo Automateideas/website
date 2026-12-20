@@ -339,6 +339,11 @@ export default function ContactSection() {
                   <FieldError id="ct-message-error" message={errors.message} />
                 </div>
               </div>
+              <p className="text-ink-2 mt-6 max-w-[52ch] leading-relaxed">
+                We use these details only to answer you. Our{" "}
+                <Link href="/privacy-policy" className="focus-ring text-ink underline underline-offset-4">Privacy Policy</Link>{" "}
+                explains how to see, correct or delete them.
+              </p>
               <Button type="submit" size="xl" className="mt-7 w-full sm:w-auto" disabled={isPending} aria-busy={isPending}>
                 {isPending ? (
                   <>

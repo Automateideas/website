@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Faq from "@/components/home/Faq";
 import Stage from "@/components/home/Stage";
@@ -12,23 +11,19 @@ import {
 } from "@/components/service/ServiceParts";
 import SampleApp from "@/components/software/SampleApp";
 import { customSoftwarePage } from "@/lib/content/services/custom-software";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 const PATH = "/custom-software-development";
 const TITLE = "Custom Software Development Company in India";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: TITLE,
   description: customSoftwarePage.subtitle,
   keywords: customSoftwarePage.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${TITLE} | Automate Ideas`,
-    description: customSoftwarePage.subtitle,
-  },
-};
+  path: PATH,
+  card: "custom-software",
+});
 
 // No offersPrice: these projects are quoted per scope, and schema.org requires a
 // numeric price, so the Offer is omitted rather than filled with a placeholder.
@@ -36,7 +31,7 @@ const jsonLd = pageJsonLd({
   type: "Service",
   data: customSoftwarePage,
   path: PATH,
-  image: "/automate-ideas-card.png",
+  image: "/cards/custom-software.jpg",
 });
 
 const signs = [

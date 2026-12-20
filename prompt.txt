@@ -1,0 +1,103 @@
+Design and build a website for my project. Follow this design system closely.
+
+PROJECT
+- Business name: [NAME]
+- What we do: [ONE OR TWO SENTENCES]
+- Who visits: [AUDIENCE]
+- Main action a visitor should take: [e.g. Book a free call]
+- Services or products: [LIST]
+- Pages needed: [LIST]
+- Logo and its colours: [FILE / HEX VALUES]
+- Main colour: [HEX]. If I leave this empty, use deep blue.
+- Real proof you may use (numbers, reviews, client logos): [LIST]
+- Files copied from my earlier project: [LIST, or "none"]
+
+HOW TO WORK
+- Read the project first. Ask me about anything unclear before building.
+- Build the home page first. Start the next page only after I approve it.
+- Check current library docs before writing code.
+- Do not delete files, commit or deploy unless I ask.
+
+STACK
+Next.js App Router, React, TypeScript, Tailwind v4 with tokens in CSS,
+shadcn/ui on Radix, lucide icons, three.js for the 3D scene.
+
+THE MAIN IDEA
+Every main page opens with a full-screen, dark 3D scene. Thousands of small
+bevelled cubes form one object that explains the page: the logo on the home page,
+a chat bubble for messaging, an app window for software, a chart for reports.
+As the visitor scrolls, the cubes burst apart and rebuild as the next object.
+Choose objects from MY business. This is the one bold thing on the site.
+Everything after it is calm, white and easy to read.
+
+3D SCENE
+- One InstancedMesh of cubes. Draw each object as a pixel grid with a few layers
+  of depth, 40 to 47 columns wide. Store position, size and colour for each cube.
+- Scroll position decides the mix between two objects. Give each cube its own
+  small delay and push it outwards halfway, so objects break and rebuild.
+- Background: slow, soft smoke from a fragment shader, tinted with the scene's
+  colour, brightest behind the object. Render it at quarter size.
+- The object tilts gently towards the pointer.
+- Object colours must contrast with the background. Never red on red.
+- Desktop: text on the left 54%, object on the right. The second scene swaps sides.
+  Phone: object at the top, text below it.
+- Pin the canvas with position: sticky inside the dark opening only. Mark it
+  aria-hidden. All text stays real HTML.
+- Load three.js after the page. Show a matching CSS gradient before it loads and
+  where WebGL is missing. Cap pixel ratio at 1.5. Pause when off screen.
+- With prefers-reduced-motion, show the objects without movement.
+
+COLOURS (put every colour in a token)
+Dark opening, header and footer:
+  background #040817, second #0a1126, text #f5f8ff, second text #d3dcf0,
+  lines #23304f, glass header #070d20e6
+White sections:
+  background #ffffff, pale section #edf2fc, text #0b1630, second text #35415c,
+  soft text #566280, lines #d5ddec
+Scene tints: deep blue #123f96, royal blue #1a5cd0, teal blue #0a5a94
+Bright full-width band: #1d5bd6 with white text
+Main button in dark areas: #ff6034 with near-black text
+Extra bands, used rarely: amber #ffa51f, green #2fd09a, both with dark text
+If my main colour is not blue, shift the darks, greys and tints to my colour and
+keep the same contrast. Use at most one bright band on most pages. Do not place
+unrelated background colours next to each other.
+
+TYPE
+- One font family: Archivo with its width axis.
+- Headings: weight 700, font-stretch 112%, letter-spacing -0.025em, balanced lines.
+- Hero clamp(2.5rem, 5.2vw, 5.5rem), line-height 1.
+- Scene heading clamp(2.25rem, 4.6vw, 4.5rem). Section clamp(2rem, 3.6vw, 3.25rem).
+- Lead text 1.25rem. Body 1.125rem or more, up to about 60 characters a line.
+- Sentence case everywhere.
+
+LAYOUT
+- Container: max 1440px, side padding clamp(1.25rem, 4.5vw, 4rem).
+- Section padding: 5rem on phones, 7.5rem on desktop.
+- Left aligned. Use large headings, thin lines and open rows, not rows of cards.
+- Small corners of about 4px. The header is a floating dark glass pill.
+- Page order: 3D opening, second 3D scene with the problem, one working sample,
+  details in rows, prices or a bright band, questions, contact, dark footer.
+
+WORKING SAMPLE
+Each service page gets one small sample the visitor can use, such as a chat, a
+live sheet or a step builder. Use clearly made-up data and label it as a sample.
+
+WRITING
+- Short, plain English that a non-technical person understands.
+- The headline says what the visitor gets. One sentence below it, then two buttons.
+- Never invent numbers, reviews, clients or guarantees. Ask me when a fact is missing.
+
+IT MUST NOT LOOK AI GENERATED
+Avoid: purple gradients, gradient text, small uppercase labels above headings,
+one coloured word in a headline, identical rounded cards with grey shadows, emoji
+as icons, arrows after link text, middle dots between facts, em dashes, decorative
+01/02/03 numbers, fade-up animation on every section.
+
+QUALITY
+- SEO: one h1 per page, unique title and description, canonical, sitemap,
+  structured data that matches the visible text.
+- Accessibility: WCAG AA contrast, visible keyboard focus, 44px touch targets.
+- No sideways scrolling at 320, 768, 1024 and 1920px.
+- Before showing me a page: run types, lint and build, test every link, and look
+  at desktop and phone screenshots. Fix what looks wrong, then report honestly
+  what you did and did not test.

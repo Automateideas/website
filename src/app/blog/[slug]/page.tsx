@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { blogArticles, formatDate } from "@/lib/content/blog";
 import type { ContentBlock } from "@/lib/content/types";
 import renderInline from "@/lib/renderInline";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 interface Props {
@@ -27,20 +28,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = blogArticles.find((a) => a.slug === slug);
   if (!article) return {};
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.subtitle,
-    alternates: { canonical: `/blog/${article.slug}` },
+    keywords: article.keywords,
+    path: `/blog/${article.slug}`,
+    card: "blog",
     openGraph: {
       type: "article",
-      url: `/blog/${article.slug}`,
-      title: `${article.title} | Automate Ideas`,
-      description: article.subtitle,
       publishedTime: article.publishedDate,
       authors: [article.author?.name ?? "Automate Ideas"],
       tags: article.tags,
     },
-  };
+  });
 }
 
 const anchor = (heading: string) =>
@@ -114,7 +114,7 @@ export default async function BlogPostPage({ params }: Props) {
     type: "BlogPosting",
     data: article,
     path: `/blog/${article.slug}`,
-    image: "/automate-ideas-card.png",
+    image: "/cards/blog.jpg",
   });
 
   return (

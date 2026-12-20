@@ -98,7 +98,7 @@ export const sheetsArticles: BlogArticle[] = [
     eyebrow: "Google Sheets",
     title: "Google Sheets formulas vs Apps Script: when to use which",
     subtitle:
-      "Both formulas and Apps Script can transform your spreadsheet. Here's a practical rule for when each is the right tool, and when a formula is secretly a liability.",
+      "Both formulas and Apps Script can transform your spreadsheet. Here is when each is the right tool, and when a formula becomes a liability.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
     publishedDate: "2026-10-14",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },

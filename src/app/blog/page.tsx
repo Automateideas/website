@@ -1,25 +1,20 @@
-import type { Metadata } from "next";
 import ArticleList from "@/components/blog/ArticleList";
 import Stage from "@/components/home/Stage";
 import { ServiceHero } from "@/components/service/ServiceParts";
 import { blogArticles, blogIndexData, formatDate } from "@/lib/content/blog";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 const PATH = "/blog";
 const TITLE = "Automation Guides for Google Workspace and WhatsApp";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: TITLE,
   description: blogIndexData.subtitle,
   keywords: blogIndexData.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${TITLE} | Automate Ideas`,
-    description: blogIndexData.subtitle,
-  },
-};
+  path: PATH,
+  card: "blog",
+});
 
 const jsonLd = pageJsonLd({
   type: "CollectionPage",

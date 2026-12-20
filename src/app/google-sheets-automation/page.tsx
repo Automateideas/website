@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Faq from "@/components/home/Faq";
 import Stage from "@/components/home/Stage";
@@ -12,30 +11,26 @@ import {
 } from "@/components/service/ServiceParts";
 import LiveSheet from "@/components/sheets/LiveSheet";
 import { sheetsPage } from "@/lib/content/services/sheets";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 import { testimonials } from "@/lib/site-data";
 
 const PATH = "/google-sheets-automation";
 const TITLE = "Google Sheets Automation Services";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: TITLE,
   description: sheetsPage.subtitle,
   keywords: sheetsPage.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${TITLE} | Automate Ideas`,
-    description: sheetsPage.subtitle,
-  },
-};
+  path: PATH,
+  card: "google-sheets",
+});
 
 const jsonLd = pageJsonLd({
   type: "Service",
   data: sheetsPage,
   path: PATH,
-  image: "/automate-ideas-card.png",
+  image: "/cards/google-sheets.jpg",
 });
 
 const chain = [

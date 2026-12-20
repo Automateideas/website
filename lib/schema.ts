@@ -45,7 +45,7 @@ export function pageJsonLd({ type, data, path, image, offersPrice }: PageSchemaP
       "@type": "Service",
       serviceType: data.title,
       provider: { "@id": ORG_ID },
-      areaServed: { "@type": "Country", name: "IN" },
+      areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
       // schema.org requires a numeric price: no currency symbol, no thousands
       // separator. Pages without a fixed price simply get no Offer rather than
       // an invalid one.
@@ -69,8 +69,8 @@ export function pageJsonLd({ type, data, path, image, offersPrice }: PageSchemaP
       datePublished: data.publishedDate,
       dateModified: data.updatedDate ?? data.publishedDate,
       keywords: data.tags?.join(", "),
-      image: image ? `${SITE_URL}${image}` : `${SITE_URL}/automate-ideas-card.png`,
-      speakable: { "@type": "SpeakableSpecification", cssSelector: [".cp-hero-h1", ".cp-sub-container"] },
+      image: `${SITE_URL}${image ?? "/cards/blog.jpg"}`,
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".cp-sub-container"] },
     });
   } else if (type === "Article") {
     Object.assign(main, {
@@ -79,7 +79,7 @@ export function pageJsonLd({ type, data, path, image, offersPrice }: PageSchemaP
       publisher: { "@id": ORG_ID },
       datePublished: data.publishedDate,
       dateModified: data.updatedDate ?? data.publishedDate,
-      image: image ? `${SITE_URL}${image}` : `${SITE_URL}/automate-ideas-card.png`,
+      image: `${SITE_URL}${image ?? "/cards/home.jpg"}`,
     });
   } else if (type === "AboutPage") {
     Object.assign(main, {

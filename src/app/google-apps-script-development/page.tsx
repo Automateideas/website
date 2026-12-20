@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { toolIcon } from "@/lib/tool-icon";
 import Link from "next/link";
@@ -14,29 +13,25 @@ import {
   textLink,
 } from "@/components/service/ServiceParts";
 import { appsScriptPage } from "@/lib/content/services/apps-script";
+import { pageMetadata } from "@/lib/page-metadata";
 import { pageJsonLd } from "@/lib/schema";
 
 const PATH = "/google-apps-script-development";
 const TITLE = "Google Apps Script Development Services";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: TITLE,
   description: appsScriptPage.subtitle,
   keywords: appsScriptPage.keywords,
-  alternates: { canonical: PATH },
-  openGraph: {
-    type: "website",
-    url: PATH,
-    title: `${TITLE} | Automate Ideas`,
-    description: appsScriptPage.subtitle,
-  },
-};
+  path: PATH,
+  card: "apps-script",
+});
 
 const jsonLd = pageJsonLd({
   type: "Service",
   data: appsScriptPage,
   path: PATH,
-  image: "/automate-ideas-card.png",
+  image: "/cards/apps-script.jpg",
 });
 
 const reasons = [

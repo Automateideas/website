@@ -10,8 +10,6 @@ import CookieConsent from "@/components/CookieConsent";
 import { EnhancedCallButton } from "@/components/ui/EnhancedCallButton";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { testimonials } from "@/lib/site-data";
 
 import { Agentation } from "agentation";
@@ -21,6 +19,7 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-body",
+  preload: false,
   display: "swap",
 });
 
@@ -36,6 +35,7 @@ const syne = Syne({
   subsets: ["latin"],
   weight: ["700", "800"],
   variable: "--font-syne",
+  preload: false,
   display: "swap",
 });
 
@@ -44,6 +44,7 @@ const dmSerifDisplay = DM_Serif_Display({
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-display",
+  preload: false,
   display: "swap",
 });
 
@@ -51,7 +52,6 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://automateideas.in";
 const SITE_NAME = "Automate Ideas";
 const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "automation@automateideas.in";
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 const socials = [
   "https://www.facebook.com/profile.php?id=61575991143624",
@@ -64,11 +64,11 @@ const socials = [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Business Automation Services | Automate Ideas",
+    default: "Custom Software & Business Automation | Automate Ideas",
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Automate Ideas is a business automation company in India offering Google Workspace automation services — Google Apps Script development, Google Sheets automation, and WhatsApp Business API integration for 50+ businesses.",
+    "We build custom software, automate Google Workspace and connect the WhatsApp Business API for companies in India and abroad.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
   category: "business services",
@@ -95,25 +95,25 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: SITE_NAME,
-    title: "Business Automation Services | Automate Ideas",
+    title: "Custom Software & Business Automation | Automate Ideas",
     description:
-      "Google Workspace automation services in India — Apps Script development, Google Sheets automation, and WhatsApp Business API integration.",
+      "We build custom software, automate Google Workspace and connect the WhatsApp Business API for companies in India and abroad.",
     images: [
       {
-        url: "/automate-ideas-card.png",
+        url: "/cards/home.jpg",
         width: 1200,
         height: 630,
-        alt: "Automate Ideas - Business Automation Services",
+        alt: "Automate Ideas: custom software and business automation",
       },
     ],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Business Automation Services | Automate Ideas",
+    title: "Custom Software & Business Automation | Automate Ideas",
     description:
-      "Google Workspace automation services in India — Apps Script development, Google Sheets automation, and WhatsApp Business API integration.",
-    images: ["/automate-ideas-card.png"],
+      "We build custom software, automate Google Workspace and connect the WhatsApp Business API for companies in India and abroad.",
+    images: ["/cards/home.jpg"],
   },
   robots: {
     index: true,
@@ -154,7 +154,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#040817",
 };
 
 // ---- Structured data (JSON-LD) ----
@@ -189,7 +189,7 @@ const structuredData = {
         contactType: "sales",
         telephone: "+919625598603",
         email: CONTACT_EMAIL,
-        areaServed: "IN",
+        areaServed: ["IN", "Worldwide"],
         availableLanguage: ["en", "hi"],
       },
       // Client testimonials, named so answer engines can attribute them.
@@ -234,7 +234,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#service`,
       name: `${SITE_NAME} - Business Automation Agency`,
       url: SITE_URL,
-      image: `${SITE_URL}/automate-ideas-card.png`,
+      image: `${SITE_URL}/cards/home.jpg`,
       description:
         "Business automation, Google Workspace & Apps Script, WhatsApp Business API, and workflow automation services.",
       telephone: "+919625598603",
@@ -245,7 +245,7 @@ const structuredData = {
         addressRegion: "Uttar Pradesh",
         addressCountry: "IN",
       },
-      areaServed: "IN",
+      areaServed: ["IN", "Worldwide"],
       sameAs: socials,
       priceRange: "$",
       openingHoursSpecification: [
@@ -279,7 +279,7 @@ export default function RootLayout({
         {/*
           Google Consent Mode v2 defaults — set to denied BEFORE any
           analytics/ads tag loads so nothing tracks until the visitor
-          consents (compliance with DPDP Act 2023 & EU GDPR).
+          consents. The tags themselves load from CookieConsent.tsx, after a yes.
         */}
         <Script id="consent-mode-defaults" strategy="beforeInteractive">
           {`
@@ -298,19 +298,6 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Google Tag Manager — GA4 (G-9HEQETZC6E) is loaded inside GTM, so no separate gtag.js */}
-        {GTM_ID && (
-          <Script id="gtm-script" strategy="lazyOnload">
-            {`
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${GTM_ID}');
-            `}
-          </Script>
-        )}
-        {/* End Google Tag Manager */}
       </head>
       <body
         cz-shortcut-listen="true"
@@ -318,18 +305,6 @@ export default function RootLayout({
         data-gr-ext-installed=""
         className={`${archivo.variable} ${dmSans.variable} ${dmSerifDisplay.variable} ${syne.variable} ${dmSans.className} bg-background text-foreground h-screen w-full antialiased`}
       >
-        {/* Google Tag Manager (noscript) */}
-        {GTM_ID && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-        )}
-        {/* End Google Tag Manager (noscript) */}
         <NavBar />
         <HashScroll />
         {children}
@@ -338,8 +313,6 @@ export default function RootLayout({
         <BackToTop />
         <CookieConsent />
         <ServiceWorkerRegister />
-        <Analytics />
-        <SpeedInsights />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

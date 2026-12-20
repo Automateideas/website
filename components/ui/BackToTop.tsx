@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import "./BackToTop.css";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -23,7 +22,7 @@ export function BackToTop() {
     <button
       type="button"
       onClick={scrollToTop}
-      className={`btt-btn${visible ? " btt-visible" : ""}`}
+      className={`btt-btn stage focus-ring bg-night text-ink border-rule hover:text-brand fixed right-5 bottom-20 z-45 flex size-11 cursor-pointer items-center justify-center rounded-full border transition-[opacity,visibility,color] duration-200 sm:right-9.5 sm:bottom-26 ${visible ? "" : "invisible opacity-0"}`}
       aria-label="Back to top"
       title="Back to top"
     >
