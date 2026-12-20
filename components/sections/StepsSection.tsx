@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-const ExpandableSteps = dynamic(() => import("@/components/ExpandableSteps"));
+const ProcessSteps = dynamic(() => import("@/components/ProcessSteps"));
 export const Ecosystem = dynamic(() => import("@/components/Ecosystem"));
 
 export default function StepsSection() {
@@ -27,7 +27,7 @@ export default function StepsSection() {
           designed to deliver lasting impact without the complexity.
         </p>
       </div>
-      <ExpandableSteps />
+      <ProcessSteps />
     </section>
   );
 }

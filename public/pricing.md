@@ -1,6 +1,6 @@
 # Pricing — Automate Ideas
 
-Last updated: 2026-11-22
+Last updated: 2026-12-20
 Currency: INR (₹). All prices exclude GST at 18%.
 Source of truth: https://automateideas.in/#pricing
 
@@ -10,10 +10,11 @@ No setup fees. Cancel anytime.
 
 ## WhatsApp Business API (official Meta platform)
 
-Meta-verified WhatsApp Business Platform with a green-tick account.
+The official WhatsApp Business Platform, with setup and business verification help.
+Meta alone decides who receives the verified badge.
 Page: https://automateideas.in/whatsapp-business-api
 
-Note: Meta charges its own per-conversation messaging fees. These plans add no
+Note: Meta charges its own fee for each delivered message. These plans add no
 markup on top of those fees — Meta bills them separately.
 
 ### Basic
@@ -41,8 +42,9 @@ markup on top of those fees — Meta bills them separately.
 
 ## WhatsApp Automation (custom API)
 
-High-volume messaging without Meta's approval process. Faster to launch, no
-per-conversation fees.
+Our own API, not Meta's official platform. No Meta approval, so it is faster to
+start, but the risk of WhatsApp blocking the number is higher. Large companies
+should choose the official API above.
 Page: https://automateideas.in/whatsapp-automation-services
 
 ### Basic
@@ -53,7 +55,7 @@ Page: https://automateideas.in/whatsapp-automation-services
 ### Pro (most popular)
 - Price: ₹7,680 / year
 - Limits: up to 48,000 messages
-- Includes: priority API access, priority support, 99.9% uptime SLA
+- Includes: priority API access, priority support
 
 ### Business
 - Price: ₹12,000 / year

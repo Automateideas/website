@@ -17,7 +17,7 @@ function EcosystemWheel() {
       <defs>
         <linearGradient id="ecs-grad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#0f0f0e" />
-          <stop offset="100%" stopColor="#e8390e" />
+          <stop offset="100%" stopColor="#cc2f08" />
         </linearGradient>
         <filter id="ecs-shadow" x="-60%" y="-60%" width="220%" height="220%">
           <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0f0f0e" floodOpacity="0.16" />
@@ -44,7 +44,7 @@ function EcosystemWheel() {
         <line className="ecs-spoke" x1="320" y1="320" x2="121.72" y2="426.35" />
       </g>
 
-      <g fill="#fff" stroke="#e8390e" strokeWidth="2.4">
+      <g fill="#fff" stroke="#cc2f08" strokeWidth="2.4">
         <circle className="ecs-hubdot" cx="190.76" cy="281.00" r="5" />
         <circle className="ecs-hubdot" cx="256.19" cy="201.03" r="5" />
         <circle className="ecs-hubdot" cx="359.00" cy="190.76" r="5" />
@@ -59,14 +59,14 @@ function EcosystemWheel() {
         <circle cx="320" cy="320" r="170" fill="none" stroke="url(#ecs-grad)" strokeWidth="2.4" strokeDasharray="8 14" strokeLinecap="round" />
       </g>
       <g className="ecs-node-ring">
-        <circle className="ecs-node-dot" cx="320" cy="150" r="6" fill="#e8390e" />
+        <circle className="ecs-node-dot" cx="320" cy="150" r="6" fill="#cc2f08" />
       </g>
 
       <circle cx="320" cy="320" r="120" fill="#fff" filter="url(#ecs-shadow-lg)" />
       <text x="320" y="286" textAnchor="middle" fontSize="30" fontWeight="800" letterSpacing="0.5" fill="#111827">
         AUTOMATE
       </text>
-      <text x="320" y="320" textAnchor="middle" fontSize="30" fontWeight="800" letterSpacing="1" fill="#e8390e">
+      <text x="320" y="320" textAnchor="middle" fontSize="30" fontWeight="800" letterSpacing="1" fill="#cc2f08">
         IDEAS
       </text>
       <rect x="290" y="334" width="60" height="2.5" rx="1.25" fill="url(#ecs-grad)" />
@@ -79,7 +79,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#111827">STRATEGY</text>
@@ -90,7 +90,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#111827">CONTENT</text>
@@ -101,7 +101,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.04Z" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#111827">SYSTEMS</text>
@@ -112,7 +112,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#111827">TRAINING</text>
@@ -123,7 +123,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#C2410C">GROWTH</text>
@@ -134,7 +134,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#111827">SALES</text>
@@ -145,7 +145,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11l18-5v12L3 14v-3Z" /><path d="M11.6 16.8a3 3 0 0 1-5.8-1.6" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#111827">MARKETING</text>
@@ -156,7 +156,7 @@ function EcosystemWheel() {
         <g className="ecs-node-card">
           <circle className="ecs-node-bg" cx="0" cy="0" r="50" fill="#fff" filter="url(#ecs-shadow)" />
           <circle className="ecs-icon-bg" cx="0" cy="-15" r="18" fill="#fef2ee" />
-          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="translate(-9,-24) scale(0.78)" fill="none" stroke="#cc2f08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" />
           </g>
           <text x="0" y="16" textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing=".2" fill="#111827">AUTOMATION</text>

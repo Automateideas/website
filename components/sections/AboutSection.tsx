@@ -79,20 +79,14 @@ export default function AboutSection() {
             </div>
             <h2 className="ab-values-heading">Our Core Values</h2>
           </div>
-          {coreValues.map((v, i) => {
-            const Icon = v.icon;
-            return (
-              <div key={i} className={`ab-value-card reveal`}>
-                <div className={`ab-value-icon ${v.iconClass}`}>
-                  <Icon aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="ab-value-title">{v.title}</div>
-                  <p className="ab-value-desc">{v.desc}</p>
-                </div>
+          <dl className="ab-value-list reveal">
+            {coreValues.map((v) => (
+              <div key={v.title} className="ab-value-row">
+                <dt className="ab-value-title">{v.title}</dt>
+                <dd className="ab-value-desc">{v.desc}</dd>
               </div>
-            );
-          })}
+            ))}
+          </dl>
         </div>
       </div>
 

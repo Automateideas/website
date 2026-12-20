@@ -1,10 +1,47 @@
-import HeroSection from "@/components/sections/HeroSection";
-import WorkspaceSection from "@/components/sections/WorkspaceSection";
-import HomepageSections from "@/components/HomepageSections";
-import RevealProvider from "@/components/sections/RevealProvider";
+import type { Metadata } from "next";
+import Demo from "@/components/home/Demo";
+import Faq from "@/components/home/Faq";
+import Hero from "@/components/home/Hero";
+import Pricing from "@/components/home/Pricing";
+import Process from "@/components/home/Process";
+import Services from "@/components/home/Services";
+import Stage from "@/components/home/Stage";
+import Story from "@/components/home/Story";
+import Testimonials from "@/components/home/Testimonials";
+import ContactSection from "@/components/sections/ContactSection";
 import { faqItems } from "@/lib/site-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://automateideas.in";
+
+const TITLE = "Custom Software & Business Automation | Automate Ideas";
+const DESCRIPTION =
+  "We build custom software, automate Google Workspace and connect the WhatsApp Business API for companies in India and abroad. Book a free call.";
+const CARD = {
+  url: "/automate-ideas-card.png",
+  width: 1200,
+  height: 630,
+  alt: "Automate Ideas: custom software and business automation",
+};
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Automate Ideas",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [CARD],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [CARD.url],
+  },
+};
 
 /**
  * Home-page-only structured data.
@@ -40,7 +77,7 @@ const homeJsonLd = {
       // Speakable: which passages suit a voice / AI assistant readout.
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["h1", ".hero-sub"],
+        cssSelector: ["h1", ".hero-lead"],
       },
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
@@ -50,16 +87,25 @@ const homeJsonLd = {
 
 export default function Page() {
   return (
-    <div className="ai-page">
-      <RevealProvider>
-        <HeroSection />
-        <WorkspaceSection />
-        <HomepageSections />
-      </RevealProvider>
+    <main className="tone-blue font-ui bg-paper text-ink antialiased">
+      {/* The 3D opening is dark and its backdrop stays pinned behind these
+          sections only. Everything after it is on white. */}
+      <div className="stage bg-paper text-ink relative">
+        <Stage />
+        <Hero />
+        <Story />
+        <Services />
+        <Process />
+      </div>
+      <Demo />
+      <Testimonials />
+      <Pricing />
+      <Faq />
+      <ContactSection />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
-    </div>
+    </main>
   );
 }

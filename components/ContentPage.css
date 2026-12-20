@@ -55,15 +55,21 @@
   background: var(--white);
   border-bottom: 1px solid var(--border);
 }
+/* Same column as the text below it, so heading and body share an edge. */
 .cp-hero-inner {
   max-width: 760px;
+  margin: 0 auto;
+}
+/* Listing pages run the full width, so their heading starts at the page edge. */
+.cp-page:has(.cp-inner-wide) .cp-hero-inner {
+  margin: 0;
 }
 .cp-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-body);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--accent);
@@ -435,7 +441,7 @@
 
 /* ── Index card grid (blog & case studies listings) ── */
 .cp-inner-wide {
-  max-width: 1040px;
+  max-width: none;
 }
 .cp-cards {
   display: grid;
@@ -464,7 +470,7 @@
 }
 .cp-card-meta {
   font-family: var(--font-body);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--accent);

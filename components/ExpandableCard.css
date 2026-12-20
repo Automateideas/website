@@ -9,8 +9,8 @@
   --ec-border2: #d6d2c9;
   --ec-ink: #0f0f0e;
   --ec-ink2: #38372f;
-  --ec-muted: #7c7a72;
-  --ec-accent: #e8390e;
+  --ec-muted: #68665f;
+  --ec-accent: #cc2f08;
   --ec-accent-soft: rgba(232, 57, 14, 0.08);
   --ec-accent2: #ff6b3d;
   --ec-display: var(--font-syne, "Syne", sans-serif);
@@ -22,7 +22,9 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  max-width: 1200px;
+  /* No width cap: the section's own 7vw inset already sets the margin,
+     and a second one left these cards floating well inside every
+     neighbouring block on a wide screen. */
   margin: 0 auto 2.5rem;
 }
 @media (max-width: 900px) { .ec-grid { grid-template-columns: 1fr !important; } }

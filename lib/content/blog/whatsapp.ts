@@ -1,325 +1,348 @@
 import type { BlogArticle } from "./apps-script";
 
+/** Meta's prices and rules here were checked in December 2026. */
 export const whatsappArticles: BlogArticle[] = [
   {
     type: "blog",
     slug: "whatsapp-business-api-pricing-and-setup",
-    cardTitle: "WhatsApp Business API: pricing & setup",
-    cardDesc: "What it actually costs and how to get approved.",
+    cardTitle: "What the WhatsApp Business API costs",
+    cardDesc: "The two bills you will get, and the steps before your first message.",
     cluster: "WhatsApp",
-    eyebrow: "Blog · WhatsApp Business API",
-    title: "WhatsApp Business API: pricing and setup, explained",
+    eyebrow: "WhatsApp",
+    title: "WhatsApp Business API pricing and setup, explained",
     subtitle:
-      "The WhatsApp Business API has setup steps, template approvals, and conversation pricing. Here's an honest breakdown of what it costs and how getting started actually works.",
+      "You pay for two things: the platform you use, and the messages Meta delivers. Here is how both work, and what you need before you can start.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-11",
+    publishedDate: "2026-10-06",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "9 min",
     tags: ["WhatsApp", "Business API", "Pricing"],
     sections: [
       {
-        heading: "The three costs people don't expect",
+        heading: "You will get two bills",
         paragraphs: [
-          "Most businesses ask 'what does the WhatsApp Business API cost?' and expect one number. There are actually three:",
+          "People ask what the WhatsApp Business API costs and expect one number. There are two, and they go to different companies.",
         ],
         list: {
           items: [
-            "The business setup — a verified Meta Business account, business verification, BSP (Business Solution Provider) onboarding. In our plan, that's bundled and includes the platform you run on.",
-            "Meta's conversation fees — Meta charges roughly ₹0.2–₹1.3 per conversation depending on category and destination; plus a price per message at some providers.",
-            "The platform — dashboard, chatbot builder, team inbox, templates. Paid per year, or free on open-source BSPs at the cost of your own engineering time.",
+            "The platform — The inbox, the chatbot, the templates and the connection to your systems. You pay this to your provider, usually by the month or the year.",
+            "Meta's message fees — Meta charges for the messages it delivers. These fees apply with every provider.",
           ],
         },
       },
       {
-        heading: "How conversation pricing works",
+        heading: "How Meta counts messages",
         paragraphs: [
-          "Meta prices per conversation (a 24-hour thread with one customer), not per message, and rates are set by the conversation's category: service, utility, or marketing. Marketing costs more than utility; utility more than service.",
-          "Well-designed flows mostly use service and utility conversations — order updates, OTPs, confirmations — which is why well-built integrations cost a fraction of what marketers imagine. Broadcast marketing campaigns are the expensive ones, and they're also the ones most likely to face template scrutiny.",
+          "Older guides say that Meta charges for each 24-hour conversation. That has changed. Meta now charges for each delivered message.",
+          "The rate depends on two things: the country of the person who receives it, and the type of message.",
         ],
-      },
-      {
-        heading: "The setup checklist",
-        list: {
-          items: [
-            "Meta Business Manager with your company details and a website.",
-            "Business verification — identity and legal documents approved by Meta.",
-            "A WhatsApp Business number (or multiple) not in active app use.",
-            "Message templates written and approved — each template is a 'free-form' or catalog-based model that must pass Meta review.",
-            "A BSP or platform to send through — dashboard, API keys, webhooks.",
-            "Testing with a small recipient list before going live.",
+        table: {
+          headers: ["Type", "What it is for", "Example"],
+          rows: [
+            ["Marketing", "Offers, news and invitations", "The new collection is here"],
+            ["Utility", "Something the customer already did", "Your order left today"],
+            ["Authentication", "Sign-in codes", "Your code is 482913"],
+            ["Service", "Your reply to a customer who wrote to you", "Yes, we have it in blue"],
           ],
         },
       },
       {
-        heading: "Timelines and gotchas",
+        heading: "What changed in October 2026",
         paragraphs: [
-          "Verification is the long pole: typically days to two weeks. Template approvals vary — marketing templates get the most scrutiny. The biggest gotcha is a spike in message reports: send too aggressively too fast and Meta pauses or bans the number. Realistic ramping and quality content matter more than clever setup.",
-          "That's why nearly every failure in WhatsApp automation is a 'sent too much, too fast' failure, not a technical one. See [[how to send bulk messages without getting blocked|/blog/send-bulk-whatsapp-messages-without-getting-blocked]] for the full playbook.",
+          "Since 1 October 2026, each business number gets 1,000 free service messages a month. The ones after that are charged. Utility messages are charged too, even when the customer wrote to you in the last 24 hours.",
+          "So a busy support inbox now has a cost. Before you choose a plan, count how many replies your team sends in a month. Meta publishes the current rates on its [[pricing page|https://business.whatsapp.com/products/platform-pricing]].",
         ],
       },
       {
-        heading: "What we'd quote for you",
+        heading: "What you need before you start",
+        list: {
+          ordered: true,
+          items: [
+            "A Meta Business account with your company details and a website.",
+            "Documents that prove your company is registered. Meta checks them.",
+            "A phone number for the API.",
+            "Message templates, written by you and approved by Meta.",
+            "A platform to send from, and a small test list.",
+          ],
+        },
+      },
+      {
+        heading: "How long it takes",
         paragraphs: [
-          "For Indian small businesses, our plans bundle the platform and onboarding: the Basic plan from ₹12,000/year for starting out, Standard at ₹24,000 with chatbots and inbox, and Advanced from ₹36,000 with AI (ChatGPT / Dialogflow) and 10 agents. Meta's per-conversation fees apply on top at the platform's actual rates.",
-          "If you don't need Meta verification and want faster, cheaper broadcast messaging, the [[WhatsApp automation route|/whatsapp-automation-services]] starts at ₹2,499/year. We'll recommend honestly which fits your use case.",
+          "Meta usually finishes the verification within a few days to two weeks. The most common reason for a delay is a company name that does not match on the documents, the website and the Meta account. Fix that first.",
+        ],
+      },
+      {
+        heading: "What we charge",
+        paragraphs: [
+          "Our [[WhatsApp Business API plans|/whatsapp-business-api]] start at ₹12,000 a year and include the setup. Meta's message fees are separate.",
+          "We also have [[our own API|/whatsapp-automation-services]] from ₹2,499 a year. It starts faster, but it is not Meta's official platform, and the risk to your number is higher. For customer messages at a large company, choose the official one.",
         ],
       },
     ],
     faq: [
       {
-        q: "Can I avoid Meta conversation fees?",
-        a: "Meta's fees are fixed by WhatsApp and apply to every provider. Service conversations are the cheapest; designing your flows to use them keeps the total low.",
+        q: "Can I avoid Meta's fees?",
+        a: "No. They apply with every provider. You can keep them low by sending fewer marketing messages and by writing one clear message where you now send three.",
       },
       {
-        q: "How long until my number is verified?",
-        a: "Typically a few days to two weeks. We prepare documents and brand assets in advance and chase approvals so you're not waiting in queues.",
+        q: "Does a photo or a header cost more?",
+        a: "No. The price depends on the type of message and the country, not on the layout.",
       },
     ],
-    ctaNote:
-      "Setup done for you, approvals chased, no guesswork. [[Book a free call|https://calendar.app.google/tQGZDNw8JgBJekHeA]].",
     relatedLinks: [
-      { title: "WhatsApp Business API service", href: "/whatsapp-business-api", description: "We handle the whole setup." },
-      { title: "API vs Business app", href: "/blog/whatsapp-business-api-vs-whatsapp-for-business-app", description: "Which one do you actually need?" },
-      { title: "WhatsApp Automation services", href: "/whatsapp-automation-services", description: "The fast, no-approval route." },
+      { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "Our plans, and what the setup includes." },
+      { title: "WhatsApp API or Business app?", href: "/blog/whatsapp-business-api-vs-whatsapp-for-business-app", description: "Which one your business needs." },
+      { title: "Which template to use", href: "/blog/whatsapp-messages-headers-or-marketing-template", description: "The type of message decides the price." },
     ],
   },
   {
     type: "blog",
     slug: "whatsapp-messages-headers-or-marketing-template",
-    cardTitle: "WhatsApp template messages decoded",
-    cardDesc: "Header, photo, text template? Which to use when.",
+    cardTitle: "Utility or marketing: which WhatsApp template?",
+    cardDesc: "The type decides the price, and Meta decides the type.",
     cluster: "WhatsApp",
-    eyebrow: "Blog · WhatsApp Messages",
-    title: "WhatsApp messages: header, or marketing template? Choosing correctly",
+    eyebrow: "WhatsApp",
+    title: "WhatsApp templates: utility, marketing or authentication?",
     subtitle:
-      "Between a free-form template, a header message, and a marketing template, your inbox's economics and approval chances change. Here's how to pick the right WhatsApp message type for the job.",
+      "Every template has a type, and the type decides its price. Here is how to choose, and why Meta sometimes changes your choice.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-10",
+    publishedDate: "2026-11-19",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "7 min",
     tags: ["WhatsApp", "Templates", "Messaging"],
     sections: [
       {
-        heading: "The taxonomy of WhatsApp messages",
+        heading: "When you need a template",
         paragraphs: [
-          "On the WhatsApp Business API there are two broad families of outbound message: session messages (within the 24-hour window after a customer messages you — unlimited, cheap, use whatever you like) and template messages (beyond the window — pre-approved, structured, priced by category).",
-          "Basically every 'can we WhatsApp them?' question is a template-message question. And that's where header vs marketing actually matters.",
+          "When a customer writes to you, a 24-hour window opens. Inside it you can answer in your own words. Outside it, your message must use a template that Meta approved before.",
+          "So a template is for the messages you start: an order update, a reminder, an offer, a sign-in code.",
         ],
       },
       {
-        heading: "Free-form vs header templates",
+        heading: "The three types",
         list: {
           items: [
-            "Free-form template — plain body text, no header. Cheapest, easiest to approve, good for transactional notes.",
-            "Header template — adds a small pre-header line (e.g. 'Order #4821'). Costs a couple of rupees more, useful when you need a stable, scannable label above changing body text.",
-            "Media templates — header is an image/video; used for product visuals, receipts, or brochures.",
+            "Utility — It follows something the customer did, such as an order, a booking or a payment.",
+            "Authentication — It carries a code that proves who someone is, and nothing else.",
+            "Marketing — Everything else. Offers, news, invitations, and any message that mixes an update with an offer.",
           ],
         },
       },
       {
-        heading: "Where the word 'marketing' bites",
+        heading: "One sentence can change the type",
         paragraphs: [
-          "Meta classifies template messages by content. Anything promotional — discounts, festive offers, announcements, 'come back' messages — is marketing, priced around 2–3× utility rates and the most scrutinised at approval and the most likely to drive user complaints.",
-          "A very common mistake: businesses create one 'marketing' template because they think in categories, then pay the highest rate for routine messages — money and approval risk that a simple re-word to utility or service language avoids.",
+          "“Your order 1042 has left our shop” is utility. “Your order 1042 has left our shop. Take 10% off your next one” is marketing, because it now contains an offer.",
+          "Meta reads the words, not your intention. If you send an offer as utility, Meta can move the template to marketing, and you pay the marketing rate.",
         ],
       },
       {
-        heading: "Our default cheat-sheet",
+        heading: "Headers, photos and buttons",
+        paragraphs: [
+          "A template can start with a line of text, a photo, a video or a document. It can also have buttons. These change how the message looks. They do not change its type or its price.",
+        ],
+      },
+      {
+        heading: "Which one to use",
         table: {
-          headers: ["Message", "Best type"],
+          headers: ["Message", "Type"],
           rows: [
-            ["Order / delivery / invoice update", "Utility (free-form body)"],
-            ["OTP / verification", "Utility (free-form)"],
-            ["Receipt with a stable label", "Utility (header)"],
-            ["Product photo + price + CTA", "Marketing (media)"],
-            ["Festive discount broadcast", "Marketing (free-form)"],
-            ["Reply to a customer question", "Session message (no template)"],
+            ["Order, delivery or invoice update", "Utility"],
+            ["Appointment reminder", "Utility"],
+            ["Sign-in code", "Authentication"],
+            ["Festival offer", "Marketing"],
+            ["New product with a photo", "Marketing"],
+            ["Answer to a question from today", "No template needed"],
           ],
         },
       },
       {
-        heading: "The cheap trick: session messages",
-        paragraphs: [
-          "Because session messages (the 24-hour window after a customer contacts you) are unlimited and often free/service-priced, the cheapest '[WhatsApp] strategy is to start conversations', not to bore your list. Notifications people expect — 'your order is arriving' — are utility work; broadcast ads are marketing work. Keep the two lanes distinct and your costs drop.",
-        ],
+        heading: "How to get approved the first time",
+        list: {
+          items: [
+            "Say who you are — Put your company name in the first line.",
+            "Give an example for every blank — Meta wants to see what will replace each variable.",
+            "Keep one purpose — One update or one offer, never both.",
+            "Check your links — They should go to your own website.",
+          ],
+        },
       },
     ],
     faq: [
       {
-        q: "Can I send marketing messages without approval?",
-        a: "Template approval applies to all outbound non-session messages on the official API. On the flexible WhatsApp automation route, there's no template approval — one reason it wins for fast campaigns.",
+        q: "Can I send marketing messages without a template?",
+        a: "Only inside the 24-hour window, as part of a conversation the customer started. Outside it, the official API always needs an approved template.",
       },
       {
-        q: "Does the header template cost meaningfully more?",
-        a: "A few paise to a rupee more per message depending on destination. Use it only where the label adds real value; most transactional notes are fine free-form.",
+        q: "What if Meta rejects my template?",
+        a: "You can change it and send it again. Most of the time the purpose is unclear, or an example is missing.",
       },
     ],
-    ctaNote:
-      "Choosing templates blind wastes money. Let us map your message plan. [[Book a free call|https://calendar.app.google/tQGZDNw8JgBJekHeA]].",
     relatedLinks: [
-      { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "The official platform, set up for you." },
-      { title: "Pricing & setup explained", href: "/blog/whatsapp-business-api-pricing-and-setup", description: "The costs behind the messages." },
-      { title: "WhatsApp Automation", href: "/whatsapp-automation-services", description: "No-approval bulk messaging." },
+      { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "We write the templates and send them for approval." },
+      { title: "What the API costs", href: "/blog/whatsapp-business-api-pricing-and-setup", description: "The two bills, explained." },
+      { title: "Bulk messages without getting blocked", href: "/blog/send-bulk-whatsapp-messages-without-getting-blocked", description: "Good habits for larger lists." },
     ],
   },
   {
     type: "blog",
     slug: "send-bulk-whatsapp-messages-without-getting-blocked",
-    cardTitle: "Bulk WhatsApp without getting blocked",
-    cardDesc: "The compliance playbook for WhatsApp outreach.",
+    cardTitle: "Bulk WhatsApp messages without getting blocked",
+    cardDesc: "What WhatsApp allows, and the habits that keep people happy to hear from you.",
     cluster: "WhatsApp",
-    eyebrow: "Blog · WhatsApp Messaging",
+    eyebrow: "WhatsApp",
     title: "How to send bulk WhatsApp messages without getting blocked",
     subtitle:
-      "Numbers get blocked because recipients report and Meta acts. Here's the delivery playbook that keeps your number alive for bulk WhatsApp campaigns.",
+      "WhatsApp blocks businesses that people did not ask to hear from. Use the official API, write only to people who agreed, and make it easy to stop.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-09",
+    publishedDate: "2026-12-15",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "8 min",
     tags: ["WhatsApp", "Bulk Messaging", "Compliance"],
     sections: [
       {
-        heading: "How numbers actually get blocked",
+        heading: "First, what WhatsApp allows",
         paragraphs: [
-          "WhatsApp doesn't block a number because you 'sent 5,000 messages today'. It blocks when a high proportion of those messages are reported as spam or unwanted — reports are the real signal, and volume is only a proxy for them.",
-          "So the whole game is: keep recipients happy enough that, whatever they do with your message, they don't tap 'report spam'. That's a content and relevance problem more than a technical one.",
+          "WhatsApp does not allow bulk or automated messages outside its business products. Its own [[help page|https://faq.whatsapp.com/5957850900902049]] says so clearly. The permitted way to message many customers is the [[official WhatsApp Business API|/whatsapp-business-api]].",
+          "Any other tool, including [[our own API|/whatsapp-automation-services]], carries a higher risk. The number can be blocked. No provider can honestly promise that it will not be.",
         ],
       },
       {
-        heading: "The opt-in foundation",
+        heading: "Why numbers get blocked",
+        paragraphs: [
+          "WhatsApp looks at how people react. When many of them report a message or block the sender, the number is in trouble. The official API also gives each number a quality rating, and a low rating limits what you can send.",
+          "So the question is simple: would this person be glad to get this message?",
+        ],
+      },
+      {
+        heading: "Write only to people who agreed",
         list: {
           items: [
-            "Send only to people who genuinely asked or expect it — an order or purchase is opt-in for transactional updates.",
-            "Keep a documented, clean list. Purchased lists are the fastest route to the blocklist.",
-            "Promotional messages to people who never heard of you? That's spam, by definition.",
+            "Ask clearly — Say what you will send and how often, at checkout or on your form.",
+            "Keep a record — Save when and where each person agreed.",
+            "Never buy a list — Those people do not know you, and they will report you.",
+            "Keep the subjects apart — Someone who agreed to order updates did not agree to offers.",
           ],
         },
       },
       {
-        heading: "The delivery playbook",
+        heading: "Before you send",
         list: {
+          ordered: true,
           items: [
-            "Start slow — new numbers ramp: nobody from cold volume on day one.",
-            "Use a warmup — send to 10–20% of the list first, watch results, scale gradually.",
-            "Segment — your 'repeat buyers' list and your 'festive enquiry' list are different audiences with different copy.",
-            "Time it right — workplace hours beat weekends for B2B; festival timing changes everything in India.",
-            "Always include a stop path — an opt-out reply that's actually honoured.",
-            "Delete hard bounces and 'stopped' contacts from the list immediately.",
+            "Send it to your own team, and read it on a phone.",
+            "Send it to a small group of customers, and watch the replies.",
+            "Remove everyone who asked to stop, and every number that does not work.",
+            "Send it to the rest at a sensible hour.",
           ],
         },
       },
       {
-        heading: "Official API vs flexible route",
+        heading: "Make it easy to stop",
         paragraphs: [
-          "The [[official WhatsApp Business API|/whatsapp-business-api]] bakes in compliance: approved templates, quality rating on the number, and Meta watching engagement. It's the safe home for transactional marketing at scale. The [[flexible automation route|/whatsapp-automation-services]] is faster and cheaper for campaigns but puts delivery discipline on you and your provider — opt-in matters even more there.",
-          "Honestly: if it's customer money and customer trust on the line, official. If it's an internal team broadcast or a short campaign, flexible.",
+          "Put “Reply STOP to end these messages” in every campaign, and make it work at once. A person who can stop easily has no reason to report you.",
         ],
       },
       {
-        heading: "What happens if it goes wrong",
+        heading: "If your number is restricted",
         paragraphs: [
-          "If a number gets restricted, you typically get a warning period, then limitation, then block. Acting early — adequate copy, remove complaint sources, pause honing — can restore it. A permanent block means a new number, a new warm-up, and lost message history. Prevention beats recovery by miles.",
+          "Stop all campaigns. Find the message or the list that caused the reports, and fix it before you send again. On the official API you can see the quality rating and ask Meta for a review.",
+          "A blocked number may not come back. This is one more reason not to use your main business number with an unofficial tool.",
         ],
       },
     ],
     faq: [
       {
-        q: "Is bulk WhatsApp legal?",
-        a: "Legal when it's genuine, user-initiated communication with opt-in and opt-out, and aligned with platform policies. An unsolicited broadcast to a purchased list is both a platform and (under India's DPDP Act) a compliance problem.",
+        q: "Is it legal to send bulk WhatsApp messages?",
+        a: "WhatsApp's rules and the law are two different things, and you must follow both. Many countries, including India, have rules about consent and personal data. Ask a lawyer about the countries you send to.",
       },
       {
-        q: "What's a safe message volume per day?",
-        a: "There's no magic number — it's a ratio. A trusted number with a good quality rating can send a lot; a cold number cannot. We ramp based on reply/report ratios, not arbitrary caps.",
+        q: "How many messages a day are safe?",
+        a: "There is no safe number. On the official API, Meta sets a limit for your account and can raise it when your quality stays good. People's reaction matters more than the count.",
       },
     ],
-    ctaNote:
-      "Run your first campaign safely — we'll handle the warmup and the list hygiene. [[Book a free audit|https://calendar.app.google/tQGZDNw8JgBJekHeA]].",
     relatedLinks: [
-      { title: "WhatsApp automation services", href: "/whatsapp-automation-services", description: "Campaigns done right, fast." },
-      { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "The compliant route for scale." },
-      { title: "Sheets to WhatsApp alerts", href: "/blog/google-sheets-to-whatsapp-notifications", description: "Automated, targeted messaging." },
+      { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "The permitted way to message many customers." },
+      { title: "WhatsApp automation", href: "/whatsapp-automation-services", description: "Our own API, and an honest comparison." },
+      { title: "Utility or marketing?", href: "/blog/whatsapp-messages-headers-or-marketing-template", description: "Choose the right template." },
     ],
   },
   {
     type: "blog",
     slug: "whatsapp-business-api-vs-whatsapp-for-business-app",
-    cardTitle: "WhatsApp API vs Business app",
-    cardDesc: "Which WhatsApp tool does your business actually need?",
+    cardTitle: "WhatsApp Business API or the app?",
+    cardDesc: "One is for answering by hand. The other connects to your systems.",
     cluster: "WhatsApp",
-    eyebrow: "Blog · WhatsApp",
-    title: "WhatsApp Business API vs WhatsApp Business app: which do you need?",
+    eyebrow: "WhatsApp",
+    title: "WhatsApp Business API or WhatsApp Business app: which do you need?",
     subtitle:
-      "One is a manual tool with labels, the other is a platform for automation. If your business is deciding between the WhatsApp Business app and the official API, this is the decision tree.",
+      "The app is free and made for answering by hand. The API connects to your systems and lets a whole team answer. Here is how to choose.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-08",
+    publishedDate: "2026-11-02",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "7 min",
     tags: ["WhatsApp", "Business App", "API"],
     sections: [
       {
-        heading: "The two tools in one picture",
+        heading: "The short answer",
         paragraphs: [
-          "WhatsApp Business app is a free mobile/desktop app: one number, a catalogue, quick replies, labels, and broadcasts to groups you choose manually. WhatsApp Business API (the official platform, Meta-verified) is a programmable service: templates, chatbots, team inbox, integrations, and per-conversation pricing.",
-          "A rough translation: the app is Instagram stories; the API is a CRM with a messaging engine. Both are official WhatsApp — the app isn't 'less legal', it's just manual.",
+          "If one or two people answer every message by hand, use the app. If messages should go out on their own, or a team shares the work, you need the API. Both are official WhatsApp products.",
+        ],
+        table: {
+          headers: ["", "Business app", "Business API"],
+          rows: [
+            ["Price", "Free", "A platform fee and Meta's message fees"],
+            ["Who answers", "A few people, by hand", "A team, in a shared inbox"],
+            ["Automatic messages", "Greetings and quick replies", "Any event in your systems"],
+            ["Connects to your CRM or sheet", "No", "Yes"],
+            ["Approval", "None", "Business check and templates"],
+          ],
+        },
+      },
+      {
+        heading: "Stay with the app if",
+        list: {
+          items: [
+            "You answer every customer yourself, and you can keep up.",
+            "You need a profile, opening hours and a small catalogue.",
+            "You do not need WhatsApp to talk to another system.",
+          ],
+        },
+      },
+      {
+        heading: "Move to the API if",
+        list: {
+          items: [
+            "Order updates, reminders or sign-in codes should go out on their own.",
+            "Several people answer, and nobody knows who replied last.",
+            "Customer details should appear in your CRM or your sheet.",
+            "You want to send campaigns to people who agreed to them.",
+          ],
+        },
+      },
+      {
+        heading: "Can you use both?",
+        paragraphs: [
+          "Sometimes. Meta now allows some businesses to use the app and the API on the same number, with a few limits. In other cases a second number is the better choice. Check this before you move, because it decides what happens to your old chats.",
         ],
       },
       {
-        heading: "When the app is enough",
-        list: {
-          items: [
-            "Under ~50–150 messages a day and one or two people handling it.",
-            "You want manual replies with a professional profile (catalogue, hours, labels).",
-            "No automation, no integrations, no team inbox needed.",
-            "You don't need messaging beyond the 24-hour reply window.",
-          ],
-        },
-      },
-      {
-        heading: "When you need the API",
-        list: {
-          items: [
-            "Automated sends — order updates, OTPs, invoices, confirmations.",
-            "Scale — bulk messages without manual tapping.",
-            "Multiple agents — a shared inbox with histories and ownership.",
-            "Integration — with Sheets, CRM, webhooks, or your own systems.",
-            "Transactional reach — messaging customers outside the 24-hour window.",
-          ],
-        },
-      },
-      {
-        heading: "And the third option: flexible WhatsApp automation",
+        heading: "What about unofficial tools?",
         paragraphs: [
-          "There's a third lane most businesses never hear about: the [[WhatsApp automation route|/whatsapp-automation-services]] — fast, flexible bulk messaging without Meta's approval process. It's the middle ground: more power than the app, less compliance ceremony than the API. For campaigns and internal alerts it's often the right size.",
+          "Some tools send WhatsApp messages without Meta's approval. We have [[one too|/whatsapp-automation-services]]. They start faster and cost less, but WhatsApp can block the number. They can suit messages to your own staff. They are the wrong choice for a large customer list.",
         ],
-      },
-      {
-        heading: "The decision tree",
-        list: {
-          items: [
-            "Just need a nicer profile and manual replies? → WhatsApp Business app.",
-            "Need order updates, bots, or a team inbox at scale? → [[WhatsApp Business API|/whatsapp-business-api]].",
-            "Need to broadcast fast and cheap without approval queues? → [[WhatsApp automation|/whatsapp-automation-services]].",
-            "Same-and-same but different? → Many businesses genuinely use two.",
-          ],
-        },
       },
     ],
     faq: [
       {
-        q: "Can I use the app and the API on the same number?",
-        a: "Not on the same number at the same time. The API number is managed by the platform; the app is owned by the phone. Businesses typically keep a small 'human' number and a separate API number.",
+        q: "Is it hard to move from the app to the API?",
+        a: "The technical part is not hard. Plan the number, the templates and the day of the change first. We do this as part of our setup.",
       },
       {
-        q: "Is switching from app to API hard?",
-        a: "Not technically — but it needs number planning, template approvals, and a documented migration so customer history isn't lost. We handle that as part of the [[WhatsApp Business API setup|/whatsapp-business-api]].",
+        q: "Will customers see a difference?",
+        a: "They see your business name and get faster answers. The chat looks the same on their phone.",
       },
     ],
-    ctaNote:
-      "Not sure which route fits? 20 minutes on a call settles it. [[Book a free call|https://calendar.app.google/tQGZDNw8JgBJekHeA]].",
     relatedLinks: [
-      { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "Automation, scale, team inbox." },
-      { title: "WhatsApp Automation services", href: "/whatsapp-automation-services", description: "The flexible middle route." },
-      { title: "Pricing & setup", href: "/blog/whatsapp-business-api-pricing-and-setup", description: "What either route costs." },
+      { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "Shared inbox, chatbot and automatic messages." },
+      { title: "What the API costs", href: "/blog/whatsapp-business-api-pricing-and-setup", description: "The two bills, explained." },
+      { title: "Sheets to WhatsApp", href: "/blog/google-sheets-to-whatsapp-notifications", description: "Send a message when a sheet changes." },
     ],
   },
 ];

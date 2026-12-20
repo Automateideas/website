@@ -38,14 +38,6 @@ export default function HeroSection() {
               Book a Free Call
             </Link>
           </div>
-          <div className="hero-stats">
-            {homeStats.map((s) => (
-              <div key={s.num}>
-                <div className="hero-stat-num">{s.num}</div>
-                <div className="hero-stat-label">{s.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
         <div className="hero-image-frame">
           <Image
@@ -60,6 +52,14 @@ export default function HeroSection() {
             style={{ zIndex: 1 }}
           />
         </div>
+        <ul className="hero-stats">
+          {homeStats.map((s) => (
+            <li key={s.num}>
+              <span className="hero-stat-num">{s.num}</span>
+              <span className="hero-stat-label">{s.label}</span>
+            </li>
+          ))}
+        </ul>
       </section>
       <div className="marquee-strip" aria-hidden="true">
         <div className="marquee-track">

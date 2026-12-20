@@ -1,73 +1,56 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import Stage from "@/components/home/Stage";
+import { textLink } from "@/components/service/ServiceParts";
+import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page does not exist or has moved.",
+  // Without this, the missing page would claim to be the home page.
+  alternates: { canonical: null },
+};
+
+const places = [
+  ["Custom software", "/custom-software-development"],
+  ["Google Sheets automation", "/google-sheets-automation"],
+  ["WhatsApp Business API", "/whatsapp-business-api"],
+  ["Case studies", "/case-studies"],
+  ["Blog", "/blog"],
+];
 
 export default function NotFound() {
   return (
-    <main
-      className="flex min-h-[80vh] flex-col items-center justify-center px-6 text-center"
-      style={{ background: "#fff", color: "#0f0f0e" }}
-    >
-      <div
-        className="mb-4 flex items-center justify-center gap-2"
-        style={{ fontFamily: "var(--font-body)" }}
-      >
-        <span
-          className="inline-block rounded-full"
-          style={{ width: 8, height: 8, background: "#e8390e" }}
-        />
-        <span
-          className="text-[0.68rem] font-semibold tracking-[0.13em] uppercase"
-          style={{ color: "#e8390e" }}
-        >
-          Error 404
-        </span>
-      </div>
-      <p
-        className="mb-2 text-[clamp(4rem,10vw,7rem)] leading-none"
-        style={{ fontFamily: "var(--font-display)", color: "#e8390e" }}
-      >
-        404
-      </p>
-      <h1
-        className="mb-3 text-2xl font-normal tracking-tight sm:text-3xl"
-        style={{ fontFamily: "var(--font-display)" }}
-      >
-        This page took a coffee break
-      </h1>
-      <p
-        className="mb-8 max-w-md text-[0.95rem] leading-relaxed"
-        style={{ color: "#7c7a72", fontFamily: "var(--font-body)" }}
-      >
-        The page you&apos;re looking for doesn&apos;t exist or may have been
-        moved. Let&apos;s get you back on track.
-      </p>
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        <Link
-          href="/"
-          className="px-7 py-3.5 font-semibold text-white transition"
-          style={{
-            background: "#e8390e",
-            borderRadius: 8,
-            fontFamily: "var(--font-body)",
-            fontSize: 14,
-            boxShadow: "0 6px 20px rgba(232,57,14,0.28)",
-          }}
-        >
-          Back to Home
-        </Link>
-        <Link
-          href="/#contact"
-          className="px-7 py-3.5 font-semibold transition"
-          style={{
-            border: "1px solid #d6d2c9",
-            color: "#0f0f0e",
-            background: "#fff",
-            borderRadius: 8,
-            fontFamily: "var(--font-body)",
-            fontSize: 14,
-          }}
-        >
-          Contact Us
-        </Link>
+    <main className="tone-blue page-blue font-ui bg-paper text-ink antialiased">
+      <div className="stage bg-paper text-ink relative">
+        <Stage page="lost" />
+        <section data-scene className="relative">
+          <div className="shell flex min-h-svh flex-col justify-end pt-28 pb-12 lg:justify-center lg:pb-16">
+            <div className="lg:w-[46%]">
+              <h1 className="head text-hero">This page is not here</h1>
+              <p className="text-lead text-ink-2 mt-6 max-w-[38ch]">
+                The link may be old, or the address may have a typing mistake.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Button asChild size="xl">
+                  <Link href="/">Go to the home page</Link>
+                </Button>
+                <Button asChild size="xl" variant="quiet" className="bg-glass">
+                  <Link href="/#contact">Contact us</Link>
+                </Button>
+              </div>
+              <nav aria-label="Popular pages" className="mt-9">
+                <ul className="flex flex-wrap gap-x-6">
+                  {places.map(([name, href]) => (
+                    <li key={href}>
+                      <Link href={href} className={`${textLink} inline-flex min-h-11 items-center`}>{name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

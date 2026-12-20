@@ -1,5 +1,5 @@
 :root {
-    --accent: #e8390e;
+    --accent: #cc2f08;
     --ink:    #0f0f0e;
     --border: #e9e7e1;
   }
@@ -39,7 +39,7 @@
 
   /* Accessibility quality floor */
   .btt-btn:focus-visible {
-    outline: 3px solid var(--accent, #e8390e);
+    outline: 3px solid var(--accent, #cc2f08);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {

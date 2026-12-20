@@ -4,8 +4,14 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import "./NavBar.css";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 const BOOK_CALL_URL = "https://calendar.app.google/tQGZDNw8JgBJekHeA";
@@ -13,34 +19,18 @@ const BOOK_CALL_URL = "https://calendar.app.google/tQGZDNw8JgBJekHeA";
 const navMenu = [
   { label: "Home", href: "/", sectionId: "hero" },
   { label: "Services", href: "/#services", sectionId: "services" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Pricing", href: "/#pricing", sectionId: "pricing" },
-  { label: "About Us", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq", sectionId: "faq" },
-  { label: "Contact Us", href: "/#contact", sectionId: "contact" },
+  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
 // ── Component ─────────────────────────────────────────────────────────────────
 function NavBar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  // Shadow on scroll
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Lock body scroll when drawer is open
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   // Scrollspy — highlight the nav item for the section currently in view.
   // A probe line sits at 45% of the viewport height; the *smallest* section
   // containing it wins, so a nested section (e.g. #meta-wa-pricing inside
@@ -59,16 +49,18 @@ function NavBar() {
 
   // Scroll to a home-page section manually. When we're already on "/", Next
   // Link's hash navigation is unreliable, so we take over and smooth-scroll.
-  const scrollToSection = (e: React.MouseEvent, sectionId: string) => {
+  // The mobile menu passes a delay: the page stays locked until it has closed.
+  const scrollToSection = (e: React.MouseEvent, sectionId: string, delay = 0) => {
     setActiveId(sectionId);
     if (pathname === "/") {
       e.preventDefault();
-      const el = document.getElementById(sectionId);
-      if (el) {
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
         const top =
           el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
         window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
-      }
+      }, delay);
     }
   };
   useEffect(() => {
@@ -133,144 +125,99 @@ function NavBar() {
     }
   }, [pathname]);
 
-  return (
-    <>
-      <header className={`nb-header${scrolled ? " nb-scrolled" : ""}`}>
-        <div className="nb-inner">
-          {/* ── Logo ── */}
-          <Link href="/" className="nb-logo">
-            <Image
-              src="/logo/Logo.png"
-              alt="Automate Ideas"
-              width={36}
-              height={36}
-              priority
-              className="nb-logo-img"
-            />
-            {/* DM Serif Display + italic accent mirrors hero h1 .line-accent */}
-            <span className="nb-logo-text">
-              Automate <em>Ideas</em>
-            </span>
-          </Link>
+  const linkProps = (item: (typeof navMenu)[number]) => ({
+    href: item.href,
+    "aria-current": isActive(item) ? ("true" as const) : undefined,
+  });
 
-          {/* ── Desktop nav links ── */}
-          <nav className="nb-nav" aria-label="Main navigation">
-            {navMenu.map((item) => {
-              const active = isActive(item);
-              return (
+  return (
+    <header
+      className="stage font-ui pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 antialiased"
+    >
+      <div
+        className="bg-glass border-rule pointer-events-auto mx-auto flex h-15 max-w-[1312px] items-center justify-between gap-6 rounded-full border pr-2 pl-5 backdrop-blur-lg"
+      >
+        <Link href="/" className="focus-ring flex shrink-0 items-center gap-2.5">
+          <Image
+            src="/logo/Logo.png"
+            alt=""
+            width={36}
+            height={36}
+            priority
+            className="size-9 object-contain"
+          />
+          <span className="head text-ink text-lg">
+            Automate Ideas
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+          {navMenu.slice(1).map((item) => (
+            <Link
+              key={item.label}
+              {...linkProps(item)}
+              prefetch={false}
+              onClick={(e) =>
+                item.sectionId && scrollToSection(e, item.sectionId)
+              }
+              className="focus-ring text-ink-2 hover:text-ink aria-[current]:text-brand text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-200"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <Button asChild size="xl" className="hidden h-11 rounded-full px-5 lg:inline-flex">
+          <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">
+            Book a Free Call
+          </a>
+        </Button>
+
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button
+              variant="quiet"
+              size="round"
+              className="size-11 lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu aria-hidden="true" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent
+            aria-describedby={undefined}
+            className={`stage font-ui bg-paper text-ink w-[min(22rem,88vw)] gap-0 p-6`}
+          >
+            <SheetTitle className="text-ink text-lg">Menu</SheetTitle>
+            <nav className="mt-4 flex flex-col" aria-label="Mobile navigation">
+              {navMenu.map((item) => (
                 <Link
                   key={item.label}
-                  href={item.href}
-                  prefetch={item.href === "/"}
-                  onClick={(e) =>
-                    item.sectionId && scrollToSection(e, item.sectionId)
-                  }
-                  className={`nb-link${active ? " nb-active" : ""}`}
+                  {...linkProps(item)}
+                  onClick={(e) => {
+                    setOpen(false);
+                    if (item.sectionId) scrollToSection(e, item.sectionId, 400);
+                  }}
+                  className="focus-ring border-rule aria-[current]:text-brand flex min-h-13 items-center border-b text-lg font-medium"
                 >
                   {item.label}
                 </Link>
-              );
-            })}
-          </nav>
-
-          {/* ── Desktop CTA ── */}
-          <Link
-            href={BOOK_CALL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nb-cta"
-          >
-            Book a Free Call →
-          </Link>
-
-          {/* ── Mobile hamburger ── */}
-          <button
-            className="nb-burger"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={open}
-          >
-            <Menu size={17} />
-          </button>
-        </div>
-      </header>
-
-      {/* ── Mobile drawer ── */}
-      {open && (
-        <>
-          {/* Backdrop */}
-          <div
-            className="nb-drawer-backdrop"
-            onClick={() => setOpen(false)}
-            aria-hidden="true"
-          />
-
-          {/* Drawer panel */}
-          <div className="nb-drawer" role="dialog" aria-label="Navigation menu">
-            {/* Head */}
-            <div className="nb-drawer-head">
-              <Link
-                href="/"
-                className="nb-drawer-logo"
-                onClick={() => setOpen(false)}
-              >
-                <Image
-                  src="/logo/Logo.png"
-                  alt="Automate Ideas"
-                  width={26}
-                  height={26}
-                />
-                Automate&nbsp;<em>Ideas</em>
-              </Link>
-              <button
-                className="nb-drawer-close"
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
-              >
-                <X size={13} />
-              </button>
-            </div>
-
-            {/* Links */}
-            <nav className="nb-drawer-links" aria-label="Mobile navigation">
-              <div className="nb-drawer-section-label">Navigation</div>
-              {navMenu.map((item) => {
-                const active = isActive(item);
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className={`nb-drawer-link${active ? " nb-drawer-active" : ""}`}
-                    onClick={(e) => {
-                      if (item.sectionId) {
-                        scrollToSection(e, item.sectionId);
-                      }
-                      setOpen(false);
-                    }}
-                  >
-                    {item.label}
-                    <span className="nb-drawer-link-arrow"></span>
-                  </Link>
-                );
-              })}
+              ))}
             </nav>
-
-            {/* Footer CTA */}
-            <div className="nb-drawer-footer">
-              <Link
+            <Button asChild size="xl" className="mt-8">
+              <a
                 href={BOOK_CALL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nb-drawer-cta"
                 onClick={() => setOpen(false)}
               >
-                Book a Free Call →
-              </Link>
-            </div>
-          </div>
-        </>
-      )}
-    </>
+                Book a Free Call
+              </a>
+            </Button>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </header>
   );
 }
 

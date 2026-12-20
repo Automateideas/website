@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Check } from "lucide-react";
 import {
   C,
   servicesData,
@@ -61,105 +60,40 @@ export default function ServicesSection() {
       </nav>
 
       {svcCategories.map((cat) => {
-        const c = C[cat.color as ColorKey];
         const catServices = servicesData.filter((s) =>
           cat.id === "support"
             ? s.category === "Support"
             : s.category === cat.label,
         );
-        const isWide = cat.id === "support";
         return (
           <section key={cat.id} id={cat.id} className="svc-cat-section">
             <div className="svc-cat-header reveal">
-              <div>
-                <div className={`svc-sec-eyebrow ${c.ey}`}>
-                  <span className="svc-sec-eyebrow-bar" />
-                  {cat.eyebrow}
-                </div>
-                <h2 className="svc-cat-h2">{cat.label}</h2>
-              </div>
+              <h3 className="svc-cat-h2">{cat.label}</h3>
               <p className="svc-cat-desc">{cat.desc}</p>
             </div>
-            <div className={`svc-cards-grid ${cat.grid}`}>
-              {catServices.map((svc, si) => {
-                const Icon = svc.icon;
-                return (
-                  <div
-                    key={svc.name}
-                    className={`svc-card ${c.card} ${isWide ? "svc-wide" : ""} reveal`}
-                  >
-                    {isWide ? (
-                      <>
-                        <div className="svc-left">
-                          <span
-                            className={`svc-num ${c.num}`}
-                            aria-hidden="true"
-                          >
-                            {String(si + 1).padStart(2, "0")}
-                          </span>
-                          <div className={`svc-icon ${c.icon}`}>
-                            <Icon />
-                          </div>
-                          <div className={`svc-tag ${c.tag}`}>{svc.tag}</div>
-                          <h3 className="svc-title">{svc.name}</h3>
-                          <p className="svc-desc">{svc.description}</p>
-                        </div>
-                        <div className="svc-right">
-                          <ul className="svc-highlights">
-                            {svc.highlights.map((h) => (
-                              <li key={h} className="svc-hi">
-                                <span className={`svc-hi-check ${c.hc}`}>
-                                  <Check aria-hidden="true" />
-                                </span>
-                                {h}
-                              </li>
-                            ))}
-                          </ul>
-                          {svc.page && (
-                            <Link
-                              href={svc.page}
-                              className="svc-card-link"
-                            >
-                              Learn more <span aria-hidden="true">→</span>
-                            </Link>
-                          )}
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <span className={`svc-num ${c.num}`} aria-hidden="true">
-                          {String(si + 1).padStart(2, "0")}
-                        </span>
-                        <div className={`svc-icon ${c.icon}`}>
-                          <Icon />
-                        </div>
-                        <div className={`svc-tag ${c.tag}`}>{svc.tag}</div>
-                        <h3 className="svc-title">{svc.name}</h3>
-                        <p className="svc-desc">{svc.description}</p>
-                        <div className="svc-divider" />
-                        <ul className="svc-highlights">
-                          {svc.highlights.map((h) => (
-                            <li key={h} className="svc-hi">
-                              <span className={`svc-hi-check ${c.hc}`}>
-                                <Check aria-hidden="true" />
-                              </span>
-                              {h}
-                            </li>
-                          ))}
-                        </ul>
-                        {svc.page && (
-                          <Link
-                            href={svc.page}
-                            className="svc-card-link"
-                          >
-                            Learn more <span aria-hidden="true">→</span>
-                          </Link>
-                        )}
-                      </>
+            <div className="svc-rows">
+              {catServices.map((svc) => (
+                <article key={svc.name} className="svc-row reveal">
+                  <div>
+                    <h4 className="svc-title">{svc.name}</h4>
+                    <p className="svc-desc">{svc.description}</p>
+                    {svc.page && (
+                      <Link
+                        href={svc.page}
+                        className="svc-row-link"
+                        aria-label={`Learn more about ${svc.name}`}
+                      >
+                        Learn more
+                      </Link>
                     )}
                   </div>
-                );
-              })}
+                  <ul className="svc-highlights">
+                    {svc.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
           </section>
         );

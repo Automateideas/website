@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-const ExpandableCard = dynamic(() => import("@/components/ExpandableCard"));
+const SolutionCards = dynamic(() => import("@/components/SolutionCards"));
 
 export default function EmailSection() {
   return (
@@ -27,7 +27,7 @@ export default function EmailSection() {
         </p>
       </div>
       <div className="reveal reveal-d1 reveal-flat">
-        <ExpandableCard />
+        <SolutionCards />
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, DM_Serif_Display, Syne } from "next/font/google";
+import { DM_Sans, DM_Serif_Display, Archivo, Syne } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import "./styles.css";
@@ -21,6 +21,14 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-body",
+  display: "swap",
+});
+
+// The redesign's typeface. The others stay until every page has moved to it.
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -308,7 +316,7 @@ export default function RootLayout({
         cz-shortcut-listen="true"
         data-new-gr-c-s-check-loaded="14.1344.0"
         data-gr-ext-installed=""
-        className={`${dmSans.variable} ${dmSerifDisplay.variable} ${syne.variable} ${dmSans.className} bg-background text-foreground h-screen w-full antialiased`}
+        className={`${archivo.variable} ${dmSans.variable} ${dmSerifDisplay.variable} ${syne.variable} ${dmSans.className} bg-background text-foreground h-screen w-full antialiased`}
       >
         {/* Google Tag Manager (noscript) */}
         {GTM_ID && (
@@ -336,7 +344,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <Agentation endpoint="http://localhost:3000" />
+        {process.env.NODE_ENV === "development" && <Agentation />}
       </body>
     </html>
   );

@@ -724,6 +724,7 @@ export const companySizes = [
   ">1000",
 ];
 export const interestedOptions = [
+  "Custom Software Development",
   "Google Workspace Automation",
   "Google Workspace Training",
   "FMS & PMS Services",
@@ -849,7 +850,7 @@ export interface FaqItem {
 export const faqItems: FaqItem[] = [
   {
     q: "What services does Automate Ideas offer?",
-    a: "We specialise in business automation — Google Workspace and Apps Script automation, Google Sheets reporting and live dashboards, WhatsApp Business API integration, CRM and lead management, invoice and payroll automation, and custom workflow design. If it's repetitive and manual, chances are we can automate it.",
+    a: "We build custom software, automate Google Workspace and connect the WhatsApp Business API. That covers internal tools, dashboards and portals, Apps Script and Google Sheets automation, CRM and lead management, invoice and payroll automation, and business websites. If a task is repetitive and manual, chances are we can automate it.",
   },
   {
     q: "Do I need technical knowledge to use the automations?",

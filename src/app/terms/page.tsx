@@ -4,16 +4,16 @@ import LegalPage from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "Terms of Use for Automate Ideas — the terms that govern your use of our website and engagement of our automation services.",
+    "Terms of Use for Automate Ideas: the terms that govern your use of our website and engagement of our automation services.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
     <LegalPage
-      eyebrow="Legal"
       title="Terms of Use"
       description="These terms govern your use of the Automate Ideas website and the automation services we provide. Please read them carefully before using our site or engaging our services."
-      updatedDate="September 10, 2026"
+      updatedDate="December 20, 2026"
       sections={[
         {
           heading: "Acceptance of Terms",
@@ -51,9 +51,9 @@ export default function TermsPage() {
         {
           heading: "Intellectual Property",
           paragraphs: [
-            "Upon full payment, we grant you ownership of the automations and deliverables created specifically for your project, so you own the components we build for you.",
-            "Any tools, libraries, scripts, templates, or techniques we developed before your project or use across multiple clients remain our intellectual property. You are not granted any ownership or licence over these, except the right to use the parts we build for you as intended.",
-            "You may not resell, redistribute, or claim authorship of our work without our prior written consent.",
+            "Once the project is fully paid for, you own everything we deliver for it: the code, the sheets, the database and the documents. You may use it, change it, sell it or give it to another developer. You do not need our permission, and there is no licence fee.",
+            "Software made by others, such as Google Workspace, WhatsApp and open source libraries, stays under the terms of its own makers.",
+            "We may use the general skills and methods we learn in one project in our other work. This never includes your data or your confidential information.",
           ],
         },
         {

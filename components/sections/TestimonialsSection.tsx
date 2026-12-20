@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import { testimonials } from "@/lib/site-data";
 
-const InfiniteMovingCards = dynamic(
-  () => import("@/components/InfiniteMovingCards"),
+const TestimonialCarousel = dynamic(
+  () => import("@/components/TestimonialCarousel"),
 );
 
 export default function TestimonialsSection() {
@@ -19,15 +19,8 @@ export default function TestimonialsSection() {
           Our workflow has never been smoother thanks to Automate Ideas.
         </div>
       </div>
-      <div
-        className="reveal"
-        style={{ overflow: "hidden", borderRadius: "12px" }}
-      >
-        <InfiniteMovingCards
-          items={testimonials}
-          direction="left"
-          speed="slow"
-        />
+      <div className="reveal">
+        <TestimonialCarousel items={testimonials} />
       </div>
     </section>
   );

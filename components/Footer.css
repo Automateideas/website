@@ -6,11 +6,11 @@
     --border2: #d6d2c9;
     --ink:     #0f0f0e;
     --ink2:    #38372f;
-    --muted:   #7c7a72;
-    --accent:  #e8390e;
+    --muted:   #68665f;
+    --accent:  #cc2f08;
     --accent2: #ff6b3d;
     --blue:    #1a56db;
-    --gold:    #c98a06;
+    --gold:    #8a5d00;
     --shadow-sm: 0 1px 3px rgba(15,15,14,0.06), 0 1px 2px rgba(15,15,14,0.04);
     --shadow-md: 0 4px 16px rgba(15,15,14,0.08), 0 2px 6px rgba(15,15,14,0.05);
     --shadow-lg: 0 16px 48px rgba(15,15,14,0.11), 0 4px 16px rgba(15,15,14,0.06);
@@ -37,16 +37,14 @@
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
   .ft-cta-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 3rem 7vw;
+    padding: 3rem var(--px);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
     flex-wrap: wrap;
   }
-  @media (max-width: 640px) { .ft-cta-inner { padding: 2.25rem 1.5rem; flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 640px) { .ft-cta-inner { padding: 2.25rem var(--px); flex-direction: column; align-items: flex-start; } }
 
   .ft-cta-eyebrow {
     font-family: var(--font-body);
@@ -90,16 +88,14 @@
 
   /* ── Top band ── */
   .ft-top {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 4.5rem 7vw 4rem;
+    padding: 4.5rem var(--px) 4rem;
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr;
     gap: 4rem;
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
   @media (max-width: 900px) { .ft-top { grid-template-columns: 1fr 1fr; gap: 3rem; } }
-  @media (max-width: 560px) { .ft-top { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem 2.5rem; } }
+  @media (max-width: 560px) { .ft-top { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem var(--px) 2.5rem; } }
 
   /* ── Brand column ── */
   .ft-brand { display: flex; flex-direction: column; gap: 1.25rem; }
@@ -122,13 +118,13 @@
   }
   .ft-logo-text em {
     font-style: italic;
-    color: var(--accent);
+    color: var(--accent2);
   }
 
   /* Brand body copy */
   .ft-brand-body {
     font-family: var(--font-body);
-    font-size: 0.875rem; color: rgba(255,255,255,0.4);
+    font-size: 0.875rem; color: rgba(255,255,255,0.72);
     line-height: 1.85; max-width: 320px;
     font-weight: 400; letter-spacing: 0.005em;
   }
@@ -153,13 +149,13 @@
   }
   .ft-contact-label {
     font-family: var(--font-body);
-    font-size: 0.65rem; font-weight: 600;
+    font-size: 0.75rem; font-weight: 600;
     letter-spacing: 0.02em;
-    color: rgba(255,255,255,0.28);
+    color: rgba(255,255,255,0.62);
   }
   .ft-contact-value {
     font-family: var(--font-body);
-    font-size: 0.88rem; color: rgba(255,255,255,0.7);
+    font-size: 0.88rem; color: rgba(255,255,255,0.85);
     margin-top: 0.1rem;
   }
 
@@ -211,9 +207,9 @@
    */
   .ft-col-label {
     font-family: var(--font-body);
-    font-size: 0.65rem; font-weight: 600;
+    font-size: 0.8rem; font-weight: 600;
     letter-spacing: 0.02em;
-    color: rgba(255,255,255,0.28);
+    color: rgba(255,255,255,0.62);
     padding-bottom: 0.5rem;
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
@@ -224,7 +220,7 @@
   .ft-link {
     font-family: var(--font-body);
     font-size: 0.875rem; font-weight: 400;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.75);
     text-decoration: none;
     padding: 0.3rem 0;
     display: flex; align-items: center; gap: 0.4rem;
@@ -243,9 +239,7 @@
 
   /* ── Bottom bar ── */
   .ft-bottom {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 1.25rem 7vw;
+    padding: 1.25rem var(--px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -253,12 +247,12 @@
     gap: 0.75rem;
   }
   @media (max-width: 560px) {
-    .ft-bottom { padding: 1.25rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    .ft-bottom { padding: 1.25rem var(--px); flex-direction: column; align-items: flex-start; }
   }
 
   .ft-copy {
     font-family: var(--font-body);
-    font-size: 0.78rem; color: rgba(255,255,255,0.22);
+    font-size: 0.78rem; color: rgba(255,255,255,0.62);
     display: flex; align-items: center; gap: 0.5rem;
     font-weight: 400; letter-spacing: 0.005em;
   }
@@ -270,11 +264,11 @@
   .ft-legal { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
   .ft-legal-link {
     font-family: var(--font-body);
-    font-size: 0.75rem; color: rgba(255,255,255,0.28);
+    font-size: 0.78rem; color: rgba(255,255,255,0.7);
     text-decoration: none; font-weight: 400;
     transition: color 0.18s;
   }
-  .ft-legal-link:hover { color: rgba(255,255,255,0.6); }
+  .ft-legal-link:hover { color: #ffffff; }
   .ft-legal-btn {
     background: none; border: none; cursor: pointer;
     padding: 0; color: inherit;
@@ -283,17 +277,17 @@
   /* Made-with badge */
   .ft-made {
     font-family: var(--font-body);
-    font-size: 0.72rem; color: rgba(255,255,255,0.25);
+    font-size: 0.78rem; color: rgba(255,255,255,0.62);
     display: flex; align-items: center; gap: 0.3rem;
     font-weight: 400;
   }
-  .ft-made span { color: var(--accent); }
+  .ft-made span { color: var(--accent2); }
 
   /* ── Accessibility quality floor ── */
   .ft-social-link:focus-visible,
   .ft-link:focus-visible,
   .ft-legal-link:focus-visible {
-    outline: 2px solid var(--accent, #e8390e);
+    outline: 2px solid var(--accent, #cc2f08);
     outline-offset: 2px;
     border-radius: 4px;
   }

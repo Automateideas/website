@@ -4,13 +4,13 @@ import LegalPage from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy for Automate Ideas — how we collect, use, store, and protect your information when you use our website and services.",
+    "Privacy Policy for Automate Ideas: how we collect, use, store, and protect your information when you use our website and services.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
-      eyebrow="Legal"
       title="Privacy Policy"
       description="This policy explains what information we collect when you use our website or services, how we use it, and the choices you have over your data."
       updatedDate="September 10, 2026"

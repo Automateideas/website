@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./tokens.css";
+
+/* The site is light only, so the OS dark setting must not switch dark: styles on. */
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --animate-scroll: scroll var(--animation-duration, 40s)
@@ -59,18 +63,18 @@
   --card-foreground: oklch(0.2 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0 0);
-  --primary: oklch(0.6 0.25 250);
-  --primary-foreground: oklch(1 0 0);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-paper);
   --secondary: oklch(0.95 0 0);
   --secondary-foreground: oklch(0.3 0 0);
   --muted: oklch(0.95 0 0);
   --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.7 0.2 200);
   --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.7 0.25 30);
+  --destructive: var(--color-error);
   --border: oklch(0.85 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.6 0.25 250 / 50%);
+  --input: var(--color-field);
+  --ring: var(--color-brand);
   --chart-1: oklch(0.7 0.25 30);
   --chart-2: oklch(0.7 0.25 120);
   --chart-3: oklch(0.7 0.25 200);

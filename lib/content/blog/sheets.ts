@@ -4,24 +4,23 @@ export const sheetsArticles: BlogArticle[] = [
   {
     type: "blog",
     slug: "google-sheets-automation-business-examples",
-    cardTitle: "11 Sheets automation examples",
+    cardTitle: "Google Sheets automations for Indian businesses",
     cardDesc: "Practical spreadsheet automations for Indian businesses.",
     cluster: "Google Sheets",
-    eyebrow: "Blog · Google Sheets",
-    title: "11 Google Sheets automation examples for Indian businesses",
+    eyebrow: "Google Sheets",
+    title: "Google Sheets automation examples for Indian businesses",
     subtitle:
-      "From GST-ready invoicing to attendance, stock alerts, and month-end reports — here are eleven Google Sheets automations that save Indian businesses real hours every week.",
+      "From GST-ready invoicing to attendance, stock alerts, and month-end reports: here are Google Sheets automations that take daily work off your team.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-11",
+    publishedDate: "2026-09-25",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "8 min",
     tags: ["Google Sheets", "Automation"],
     sections: [
       {
         heading: "The spreadsheet is your business",
         paragraphs: [
           "Walk into almost any small or mid-size Indian business and you'll find the same thing: the real business lives in spreadsheets. Orders in one file, payroll in another, stock somewhere else, all glued together with copy-paste and WhatsApp screenshots.",
-          "Google Sheets automation is the upgrade that doesn't throw any of that away. It takes the files you already trust and makes them update themselves. Here are eleven automations that come up again and again.",
+          "Google Sheets automation is the upgrade that doesn't throw any of that away. It takes the files you already trust and makes them update themselves. Here are the ones that come up again and again.",
         ],
       },
       {
@@ -69,7 +68,7 @@ export const sheetsArticles: BlogArticle[] = [
       {
         heading: "Why hire this out",
         paragraphs: [
-          "You can learn to build these — and some, like formulas, you absolutely should. But the moment automation touches money, customers, or compliance, an experienced builder matters. Edge cases (GST fields, round-offs, failed sends) are exactly where a DIY sheet breaks and a professionally built one keeps running.",
+          "You can learn to build these, and some, like formulas, you absolutely should. But the moment automation touches money, customers, or compliance, an experienced builder matters. Edge cases (GST fields, round-offs, failed sends) are exactly where a DIY sheet breaks and a professionally built one keeps running.",
           "That's the difference you buy with [[Google Sheets automation services|/google-sheets-automation]]: not the formula, but the reliability.",
         ],
       },
@@ -77,15 +76,13 @@ export const sheetsArticles: BlogArticle[] = [
     faq: [
       {
         q: "Are these automations possible without coding?",
-        a: "A few (payment ageing, conditional alerts) are nearly all formulas. Most need Google Apps Script for the automation part — which we build for you. Either way, you keep working in the same Sheets tabbed file you already use.",
+        a: "A few (payment ageing, conditional alerts) are nearly all formulas. Most need Google Apps Script for the automation part, which we build for you. Either way, you keep working in the same Sheets tabbed file you already use.",
       },
       {
         q: "Which automation should I start with?",
         a: "Start where errors cost the most: invoices (money + GST) or stock (money + customers). The others are natural add-ons once one system is live.",
       },
     ],
-    ctaNote:
-      "Show us one of these you're doing by hand and we'll quote it. [[Book a free audit|https://calendar.app.google/tQGZDNw8JgBJekHeA]].",
     relatedLinks: [
       { title: "Auto-send emails from Sheets", href: "/blog/auto-send-emails-from-google-sheets", description: "Email every row in your sheet automatically." },
       { title: "Sheets formulas vs Apps Script", href: "/blog/google-sheets-formulas-vs-apps-script", description: "When to use which." },
@@ -98,20 +95,19 @@ export const sheetsArticles: BlogArticle[] = [
     cardTitle: "Formulas vs Apps Script",
     cardDesc: "When to use a formula, and when to reach for code.",
     cluster: "Google Sheets",
-    eyebrow: "Blog · Google Sheets",
+    eyebrow: "Google Sheets",
     title: "Google Sheets formulas vs Apps Script: when to use which",
     subtitle:
-      "Both formulas and Apps Script can transform your spreadsheet. Here's a practical rule for when each is the right tool — and when a formula is secretly a liability.",
+      "Both formulas and Apps Script can transform your spreadsheet. Here's a practical rule for when each is the right tool, and when a formula is secretly a liability.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-10",
+    publishedDate: "2026-10-14",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "7 min",
     tags: ["Google Sheets", "Apps Script", "Formulas"],
     sections: [
       {
         heading: "The honest rule of thumb",
         paragraphs: [
-          "Formula: value changes based on what's already in the sheet. Apps Script: something needs to happen outside the sheet — email, file, message, approval, or an action that's not in a cell.",
+          "Formula: value changes based on what's already in the sheet. Apps Script: something needs to happen outside the sheet: an email, a file, message, approval, or an action that's not in a cell.",
           "If your answer is 'sum the sales for the last 30 days', that's a formula. If it's 'email the owner once the sale clears 50,000 rupees', that's a script. Everything below is detail on that core rule.",
         ],
       },
@@ -142,7 +138,7 @@ export const sheetsArticles: BlogArticle[] = [
       {
         heading: "The formula that's secretly a liability",
         paragraphs: [
-          "There's a class of 'viral formulas' — the ten-line QUERY/ARRAYFORMULA/IMPORTXML monster that one person built and nobody can edit. They break when a column moves, run slower every month, and become the least understood part of your business.",
+          "There's a class of 'viral formulas': the ten-line QUERY/ARRAYFORMULA/IMPORTXML monster that one person built and nobody can edit. They break when a column moves, run slower every month, and become the least understood part of your business.",
           "If a formula is (a) longer than a paragraph, (b) critical to money, and (c) only understood by one person, ask whether a script (or a cleaner structure) should replace it. Code can be tested, documented, and handed over; a monster formula can't.",
         ],
       },
@@ -150,22 +146,20 @@ export const sheetsArticles: BlogArticle[] = [
         heading: "Using both, deliberately",
         paragraphs: [
           "The best spreadsheets use formulas for the visible, live layer and scripts for the 'do things' layer. Screenshot-ready dashboard? Formulas. Weekend data pipeline that fills it? Script. Learn to label each layer and you'll stop fighting Google Sheets and start using it.",
-          "For the automation layer, that's where [[Google Apps Script development|/google-apps-script-development]] comes in — we build, test, and document the script side so your formulas keep working on good data.",
+          "For the automation layer, that's where [[Google Apps Script development|/google-apps-script-development]] comes in. We build, test, and document the script side so your formulas keep working on good data.",
         ],
       },
     ],
     faq: [
       {
         q: "Can formulas trigger emails or messages?",
-        a: "No. Formulas can only calculate and format values that exist in the sheet. Anything that 'sends' — email, WhatsApp, notifications — needs Apps Script or an integration service.",
+        a: "No. Formulas can only calculate and format values that exist in the sheet. Anything that sends an email, a WhatsApp message or a notification needs Apps Script or an integration service.",
       },
       {
         q: "Is Apps Script faster than formulas?",
-        a: "For single calculations, formulas are usually faster and lighter. For bulk operations — cleaning 50,000 rows, generating 500 invoices — Apps Script batch operations outrun per-cell formulas by a wide margin.",
+        a: "For single calculations, formulas are usually faster and lighter. For bulk work, such as cleaning 50,000 rows or generating 500 invoices, Apps Script batch operations outrun per-cell formulas by a wide margin.",
       },
     ],
-    ctaNote:
-      "Stuck with a spreadsheet monster? [[Book a free call|https://calendar.app.google/tQGZDNw8JgBJekHeA]] and we'll make it manageable.",
     relatedLinks: [
       { title: "What is Google Apps Script?", href: "/blog/google-apps-script-what-is-it-and-what-can-you-automate", description: "The code layer, explained." },
       { title: "Auto-send emails from Sheets", href: "/blog/auto-send-emails-from-google-sheets", description: "The classic script-only task." },
@@ -178,27 +172,26 @@ export const sheetsArticles: BlogArticle[] = [
     cardTitle: "Auto-send emails from Sheets",
     cardDesc: "Send personalised emails from each row in your sheet.",
     cluster: "Google Sheets",
-    eyebrow: "Blog · Google Sheets",
+    eyebrow: "Google Sheets",
     title: "How to auto-send emails from Google Sheets",
     subtitle:
-      "Send a personalised email to every row in your Google Sheet automatically — invoices, reminders, welcome letters, receipts. Here's how it's done and the pitfalls to avoid.",
+      "Send a personalised email to every row in your Google Sheet automatically: invoices, reminders, welcome letters, receipts. Here's how it's done and the pitfalls to avoid.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-09",
+    publishedDate: "2026-11-10",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "7 min",
     tags: ["Google Sheets", "Gmail", "Apps Script"],
     sections: [
       {
         heading: "The workflow",
         paragraphs: [
           "Emailing from a spreadsheet is the single most common task we automate. The recipe is always the same: a sheet where each row is one message, a template that fills in the row's values, and a trigger that fires the send.",
-          "Your rows already hold the ingredients — customer name, invoice number, due date, attachment link. Apps Script reads a row, fills your template, attaches the file, and sends through your Gmail.",
+          "Your rows already hold the ingredients: customer name, invoice number, due date, attachment link. Apps Script reads a row, fills your template, attaches the file, and sends through your Gmail.",
         ],
       },
       {
         heading: "The status column pattern",
         paragraphs: [
-          "The professional way to run this is with a status column. Each email is sent once — the script skips rows already marked 'sent' and marks rows as it finishes them. Double-sending is the #1 amateur mistake in this niche; the status column eliminates it.",
+          "The professional way to run this is with a status column. Each email is sent once. The script skips rows already marked 'sent' and marks rows as it finishes them. Sending twice is the most common mistake, and the status column prevents it.",
           "You also get a natural log: run it again tomorrow and only new rows go out. Maintenance, reminders, and re-sends all become a matter of editing a cell.",
         ],
       },
@@ -235,17 +228,15 @@ export const sheetsArticles: BlogArticle[] = [
     faq: [
       {
         q: "How many emails can I send from a sheet per day?",
-        a: "Gmail-based Apps Script sending is limited by your account's daily quota (hundreds to thousands depending on your plan). For big broadcast lists, we'd split across days or use a proper email service via API.",
+        a: "Gmail-based Apps Script sending has a daily limit. A Google Workspace account can reach up to 1,500 people outside the company each day, and a free account far fewer. For big broadcast lists, we'd split across days or use a proper email service via API.",
       },
       {
         q: "Can attachments be included automatically?",
-        a: "Yes — the most common one is a generated PDF invoice. The script creates or locates the file in Drive and attaches it. Send limits still apply, but attachments don't change the mechanics.",
+        a: "Yes, the most common one is a generated PDF invoice. The script creates or locates the file in Drive and attaches it. Send limits still apply, but attachments don't change the mechanics.",
       },
     ],
-    ctaNote:
-      "Emailing invoices or reminders manually? We'll automated your first flow this month. [[Book a free audit|https://calendar.app.google/tQGZDNw8JgBJekHeA]].",
     relatedLinks: [
-      { title: "Sheets automation examples", href: "/blog/google-sheets-automation-business-examples", description: "Eleven workflows you can steal." },
+      { title: "Sheets automation examples", href: "/blog/google-sheets-automation-business-examples", description: "Workflows you can copy." },
       { title: "Formulas vs Apps Script", href: "/blog/google-sheets-formulas-vs-apps-script", description: "Why sending needs a script." },
       { title: "Google Sheets automation", href: "/google-sheets-automation", description: "Email pipelines built for you." },
     ],
@@ -253,24 +244,23 @@ export const sheetsArticles: BlogArticle[] = [
   {
     type: "blog",
     slug: "google-sheets-to-whatsapp-notifications",
-    cardTitle: "Sheets → WhatsApp notifications",
+    cardTitle: "Send a WhatsApp message from Google Sheets",
     cardDesc: "Trigger WhatsApp messages when your spreadsheet changes.",
     cluster: "WhatsApp",
-    eyebrow: "Blog · Google Sheets + WhatsApp",
+    eyebrow: "Google Sheets + WhatsApp",
     title: "Google Sheets to WhatsApp notifications: automate your alerts",
     subtitle:
-      "A new order lands, stock crosses its minimum, a payment comes in — and a WhatsApp message goes out automatically. Here's how Sheets-to-WhatsApp notifications work and what they can do.",
+      "A new order lands, stock crosses its minimum, a payment comes in, and a WhatsApp message goes out automatically. Here's how Sheets-to-WhatsApp notifications work and what they can do.",
     breadcrumbs: [{ label: "Blog", href: "/blog" }],
-    publishedDate: "2026-09-09",
+    publishedDate: "2026-12-07",
     author: { name: "Amit Kumar", role: "Founder & Lead Developer" },
-    readTime: "7 min",
     tags: ["Google Sheets", "WhatsApp", "Notifications"],
     sections: [
       {
         heading: "The pattern",
         paragraphs: [
-          "Your spreadsheet already knows everything important: new orders, stock levels, payment status, deadlines. The only missing step is telling the right person at the right moment. Sheets-to-WhatsApp notifications close that gap — when a sheet changes, a WhatsApp message goes out automatically.",
-          "It's the same trigger model as email (see [[auto-send emails from Sheets|/blog/auto-send-emails-from-google-sheets]]), but WhatsApp messages are read. A stale email sits in the inbox; a WhatsApp alert gets opened.",
+          "Your spreadsheet already knows everything important: new orders, stock levels, payment status, deadlines. The only missing step is telling the right person at the right moment. Sheets-to-WhatsApp notifications close that gap. When a sheet changes, a WhatsApp message goes out automatically.",
+          "It's the same trigger model as email (see [[auto-send emails from Sheets|/blog/auto-send-emails-from-google-sheets]]), but it reaches people in the app they already check all day.",
         ],
       },
       {
@@ -288,7 +278,7 @@ export const sheetsArticles: BlogArticle[] = [
       {
         heading: "Official vs flexible routing",
         paragraphs: [
-          "There are two ways to reach people on WhatsApp from a sheet. For transactional customer messages — invoices, OTPs, delivery updates — the [[official WhatsApp Business API|/whatsapp-business-api]] is the compliant route: verified number, templates, reliable delivery. For team alerts and internal notifications, a [[flexible WhatsApp automation|/whatsapp-automation-services]] route is fast, cheap, and ideal for broadcasting to your own teams.",
+          "There are two ways to reach people on WhatsApp from a sheet. For transactional customer messages (invoices, OTPs, delivery updates), the [[official WhatsApp Business API|/whatsapp-business-api]] is the compliant route: verified number, templates, reliable delivery. For team alerts and internal notifications, a [[flexible WhatsApp automation|/whatsapp-automation-services]] route is quicker and cheaper. It is not Meta's official platform and WhatsApp can block the number, so do not use one your business cannot lose.",
         ],
       },
       {
@@ -305,22 +295,20 @@ export const sheetsArticles: BlogArticle[] = [
       {
         heading: "The one design rule",
         paragraphs: [
-          "Alert fatigue is real: if everything gets a message, nothing gets attention. Decide what's message-worthy before building — usually two or three events, not every cell change. Your team should come to associate WhatsApp pings with 'action needed', not noise.",
+          "Alert fatigue is real: if everything gets a message, nothing gets attention. Decide what's message-worthy before building. Usually two or three events, not every cell change. Your team should come to associate WhatsApp pings with 'action needed', not noise.",
         ],
       },
     ],
     faq: [
       {
         q: "Does this require a Meta-approved business account?",
-        a: "For messages to customers, the official WhatsApp Business API (Meta-verified) is required — templates and approvals included. For internal team alerts, flexible automation routes work immediately without approvals.",
+        a: "For messages to customers, the official WhatsApp Business API (Meta-verified) is required, with templates and approvals included. For messages to your own team, our own API needs no approval, but it is not official and the risk to the number is higher.",
       },
       {
         q: "Can recipients reply to these messages?",
         a: "On the official API, yes, within the 24-hour service window, and replies land in your team inbox. On flexible routes, replies can be captured back into your sheet via the log flow.",
       },
     ],
-    ctaNote:
-      "Your sheet, your WhatsApp, zero manual messages. [[Book a free call|https://calendar.app.google/tQGZDNw8JgBJekHeA]].",
     relatedLinks: [
       { title: "WhatsApp Business API", href: "/whatsapp-business-api", description: "The official route for customer messages." },
       { title: "WhatsApp Automation Services", href: "/whatsapp-automation-services", description: "Fast, flexible WhatsApp messaging." },

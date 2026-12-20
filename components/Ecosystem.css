@@ -2,7 +2,7 @@
    Self-contained: scoped to .ecs-* so it never collides with globals. */
 
 .ecs-section {
-  padding: 6rem 7vw;
+  padding: 6rem var(--px);
   background: #ffffff;
   border-top: 1px solid var(--border, #e8e6e0);
   border-bottom: 1px solid var(--border, #e8e6e0);
@@ -14,8 +14,6 @@
   grid-template-columns: 1fr 1.1fr;
   gap: 3rem;
   align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
 }
 @media (max-width: 900px) {
   .ecs-inner { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -33,14 +31,14 @@
   letter-spacing: 0.02em;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent, #e8390e);
+  color: var(--accent, #cc2f08);
   margin-bottom: 1.25rem;
 }
 .ecs-eyebrow-bar {
   width: 1.6rem;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--ink, #0f0f0e), var(--accent, #e8390e));
+  background: linear-gradient(90deg, var(--ink, #0f0f0e), var(--accent, #cc2f08));
 }
 .ecs-heading {
   font-family: var(--font-display, "Syne", sans-serif);
@@ -80,7 +78,7 @@
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--ink, #0f0f0e), var(--accent, #e8390e));
+  background: linear-gradient(135deg, var(--ink, #0f0f0e), var(--accent, #cc2f08));
 }
 
 /* ── Wheel ── */

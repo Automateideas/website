@@ -1,0 +1,209 @@
+/* Automate Ideas, home redesign. The palette is the logo: three pieces, three
+   services. Amber is custom software, red is Google Workspace, green is WhatsApp. */
+
+/* The redesign's tokens. Names are new on purpose, so pages still on the old
+   stylesheet (--ink, --accent, --font-display) are not touched by them. */
+@theme static {
+  --color-paper: #ffffff;
+  --color-paper-2: #e6f3ee;
+  --color-ink: #08291f;
+  --color-ink-2: #2f4d43;
+  --color-soft: #536a61;
+  --color-rule: #d3e1db;
+  --color-field: #6d847b;
+  --color-brand: #cc2f08;
+  --color-brand-deep: #a92706;
+  --color-amber: #f3ab2b;
+  --color-green: #007a59;
+  --color-night: #053b2c;
+  --color-night-2: #0f5241;
+  --color-night-rule: #24604f;
+  --color-night-soft: #c3dbd2;
+  --color-chat: #d5f5df;
+  --color-error: #b3201a;
+  --color-glass: #ffffffe6;
+  --color-page: #ff6034;
+  --color-react: #61dafb;
+  --color-google: #6ea0ff;
+
+  --text-hero: clamp(2.5rem, 5.2vw, 5.5rem);
+  --text-hero--line-height: 1;
+  --text-story: clamp(2.75rem, 7.4vw, 7.5rem);
+  --text-story--line-height: 1;
+  --text-scene: clamp(2.25rem, 4.6vw, 4.5rem);
+  --text-scene--line-height: 1.03;
+  --text-section: clamp(2rem, 3.6vw, 3.25rem);
+  --text-section--line-height: 1.08;
+  --text-item: 1.5rem;
+  --text-item--line-height: 1.25;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+
+  --animate-arrive: arrive 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* next/font sets its variable on <body>, so this one has to resolve there. */
+@theme inline {
+  --font-ui: var(--font-archivo), system-ui, sans-serif;
+}
+
+html, body { overflow-x: clip; }
+
+/* One width for every redesigned section, the header and the footer. */
+@utility shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+@utility focus-ring {
+  &:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+}
+
+/* Headings use the typeface's wide cut; everything else its normal width. */
+@utility head {
+  min-width: 0;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* The home page is lit from inside, on dark. Same token names, dark values, so
+   every shared component (form, accordion, buttons) follows without changes. */
+.stage {
+  --color-paper: #040817;
+  --color-paper-2: #0a1126;
+  --color-ink: #f5f8ff;
+  --color-ink-2: #d3dcf0;
+  --color-soft: #a3b0cc;
+  --color-rule: #23304f;
+  --color-field: #64749a;
+  --color-brand: #ff6034;
+  --color-brand-deep: #ff8560;
+  --color-green: #17c593;
+  --color-night: #040817;
+  --color-night-2: #0a1126;
+  --color-night-rule: #23304f;
+  --color-night-soft: #bac6e0;
+  --color-chat: #0b5140;
+  --color-error: #ff9d8c;
+  --color-glass: #070d20e6;
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-paper);
+  --input: var(--color-field);
+  --ring: var(--color-brand);
+  --destructive: var(--color-error);
+  color-scheme: dark;
+}
+
+/* The white parts of every page. The greys lean blue, like the dark parts. */
+.tone-blue {
+  --color-paper-2: #edf2fc;
+  --color-ink: #0b1630;
+  --color-ink-2: #35415c;
+  --color-soft: #566280;
+  --color-rule: #d5ddec;
+  --color-field: #6f7b96;
+}
+.tone-blue:is(.page-software, .page-website) { --color-page: #0b69ad; }
+.tone-blue:is(.page-software, .page-website) .stage { --color-page: #61dafb; }
+.tone-blue.page-script { --color-page: #1d5bd6; }
+.tone-blue.page-script .stage { --color-page: #7fabff; }
+.tone-blue.page-sheets { --color-page: #0b7a43; }
+.tone-blue.page-sheets .stage { --color-page: #4fd08d; }
+.tone-blue:is(.page-whatsapp, .page-messages) { --color-page: #007a59; }
+.tone-blue:is(.page-whatsapp, .page-messages) .stage { --color-page: #17c593; }
+.tone-blue:is(.page-about, .page-blue, .page-amber) { --color-page: #1d5bd6; }
+.tone-blue:is(.page-about, .page-blue) .stage { --color-page: #7fabff; }
+.tone-blue.page-amber .stage { --color-page: #f3ab2b; }
+.tone-blue.page-green { --color-page: #007a59; }
+.tone-blue.page-green .stage { --color-page: #17c593; }
+
+/* One bright field in the dark page: the prices. */
+.stage-amber {
+  --color-paper: #ffa51f;
+  --color-ink: #1d0802;
+  --color-ink-2: #3a1707;
+  --color-soft: #4f2410;
+  --color-rule: #b56a0a;
+  --color-brand: #7d1a00;
+  background: var(--color-paper);
+}
+
+.tone-blue .stage-amber {
+  --color-ink: #0b1630;
+  --color-ink-2: #1a2747;
+  --color-soft: #223055;
+}
+
+/* One client inside the dark list of case studies. */
+.stage .page-blue { --color-page: #7fabff; }
+.stage .page-amber { --color-page: #f3ab2b; }
+.stage .page-green { --color-page: #17c593; }
+
+/* The bright blue field. */
+.stage-blue {
+  --color-paper: #1d5bd6;
+  --color-ink: #ffffff;
+  --color-ink-2: #eef4ff;
+  --color-soft: #dfe9ff;
+  --color-rule: #6f9bf0;
+  --color-brand: #ffffff;
+  --color-page: #ffffff;
+  background: var(--color-paper);
+}
+
+/* The same idea for WhatsApp. */
+.stage-green {
+  --color-paper: #2fd09a;
+  --color-ink: #03231a;
+  --color-ink-2: #07382a;
+  --color-soft: #0a4534;
+  --color-rule: #159a6f;
+  --color-field: #0a5c44;
+  --color-brand: #03231a;
+  --primary: #ff6034;
+  --primary-foreground: #03231a;
+  background: var(--color-paper);
+}
+
+/* On a light page the form sits on a soft tint. On a dark one a blue
+   light sits behind it. */
+.stage-ember { background: var(--color-paper-2); }
+.stage.stage-ember, .stage .stage-ember {
+  background: radial-gradient(70% 90% at 12% 100%, #1a5cd0, #0c2a68 55%, var(--color-paper));
+}
+
+/* Seen before the 3D loads, and where WebGL is missing. */
+.stage-still {
+  background: radial-gradient(60% 70% at 74% 60%, var(--still, #0f3580), color-mix(in oklab, var(--still, #0f3580) 35%, var(--color-paper)) 55%, var(--color-paper));
+}
+.stage-still-software, .stage-still-website, .stage-still-copier-world { --still: #0a4a78; }
+.stage-still-script { --still: #26406e; }
+.stage-still-whatsapp, .stage-still-messages, .stage-still-vercha-jewels { --still: #04452f; }
+
+.animate-light { animation: light 0.8s ease-out both; }
+@keyframes light { from { opacity: 0; } to { opacity: 1; } }
+
+/* Story lines light up as they reach the middle of the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .read-line { animation: read-line linear both; animation-timeline: view(); }
+  }
+}
+@keyframes read-line {
+  0%, 18% { opacity: 0; transform: scale(0.86); }
+  42%, 62% { opacity: 1; transform: none; }
+  85%, 100% { opacity: 0; transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arrive, .animate-light { animation: none; }
+}

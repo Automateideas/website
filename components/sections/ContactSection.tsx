@@ -5,7 +5,16 @@ import { iconSize } from "@/lib/icon-size";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { companySizes, contactItems, interestedOptions } from "@/lib/site-data";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  BOOK_CALL_URL,
+  companySizes,
+  contactItems,
+  interestedOptions,
+} from "@/lib/site-data";
 
 type AlertType = "success" | "error" | "warning" | "info";
 interface AlertItem {
@@ -28,6 +37,16 @@ const EMPTY_FORM = {
   website: "",
 };
 
+type FieldErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
+
+/** Fields that can fail, in the order they appear on screen. */
+const FIELD_IDS = [
+  ["name", "ct-name"],
+  ["contactNo", "ct-contact"],
+  ["email", "ct-email"],
+  ["message", "ct-message"],
+] as const;
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+]?[\d\s().-]{7,20}$/;
 
@@ -35,6 +54,8 @@ export default function ContactSection() {
   const [isPending, setIsPending] = useState(false);
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
   const [formData, setFormData] = useState({ ...EMPTY_FORM });
+
+  const [errors, setErrors] = useState<FieldErrors>({});
 
   const addAlert = (type: AlertType, message: string, duration = 4000) => {
     const id = Date.now() + Math.random();
@@ -49,19 +70,23 @@ export default function ContactSection() {
       e: React.ChangeEvent<
         HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
       >,
-    ) =>
+    ) => {
       setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    };
 
-  const validate = (data: typeof EMPTY_FORM): string | null => {
-    if (!data.name.trim()) return "Please enter your name.";
-    if (!data.email.trim()) return "Please enter your email address.";
-    if (!EMAIL_RE.test(data.email.trim()))
-      return "Please enter a valid email address.";
-    if (data.contactNo.trim() && !PHONE_RE.test(data.contactNo.trim()))
-      return "Please enter a valid phone number.";
-    if (!data.message.trim())
-      return "Please tell us a little about your project or challenge.";
-    return null;
+  const validate = (data: typeof EMPTY_FORM): FieldErrors => {
+    const found: FieldErrors = {};
+    if (!data.name) found.name = "Please enter your name.";
+    if (data.contactNo && !PHONE_RE.test(data.contactNo))
+      found.contactNo = "Please enter a valid phone number.";
+    if (!data.email) found.email = "Please enter your email address.";
+    else if (!EMAIL_RE.test(data.email))
+      found.email = "Please enter a valid email address.";
+    if (!data.message)
+      found.message =
+        "Please tell us a little about your project or challenge.";
+    return found;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -70,12 +95,17 @@ export default function ContactSection() {
       Object.entries(formData).map(([k, v]) => [k, v.trim()]),
     ) as typeof EMPTY_FORM;
 
-    const error = validate(cleaned);
-    if (error) {
-      addAlert("error", error);
+    const found = validate(cleaned);
+    setErrors(found);
+    const firstInvalid = FIELD_IDS.find(([field]) => found[field]);
+    if (firstInvalid) {
+      document.getElementById(firstInvalid[1])?.focus();
       return;
     }
 
+    // Clear the last attempt's message, so an old failure never sits beside
+    // a new result.
+    setAlerts([]);
     setIsPending(true);
     try {
       addAlert("info", "Sending your message\u2026", 2500);
@@ -90,19 +120,21 @@ export default function ContactSection() {
           addAlert(
             "error",
             "Network error. Check your connection and try again.",
+            0,
           );
         } else if (err.response.status === 429) {
           addAlert(
             "warning",
             "Too many requests. Please wait a moment and try again.",
+            0,
           );
         } else if (err.response.status === 400 && err.response.data?.error) {
-          addAlert("error", err.response.data.error);
+          addAlert("error", err.response.data.error, 0);
         } else {
-          addAlert("error", "Failed to send. Please try again later.");
+          addAlert("error", "Failed to send. Please try again later.", 0);
         }
       } else {
-        addAlert("error", "Failed to send. Please try again later.");
+        addAlert("error", "Failed to send. Please try again later.", 0);
       }
     } finally {
       setIsPending(false);
@@ -111,70 +143,47 @@ export default function ContactSection() {
 
   return (
     <>
-      <section id="contact">
-        <div className="ct-hero">
-          <div className="ct-hero-inner reveal">
-            <div className="ct-eyebrow">
-              <span className="ct-eyebrow-bar" />
-              Let's Talk
-            </div>
-            <h2 className="ct-hero-h1">
-              Get in <em>Touch</em>
-              <br />
-              with Us
+      <section id="contact" className="stage-ember scroll-mt-20 py-20 lg:py-30">
+        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-5 lg:pr-8">
+            <h2 className="head text-section text-ink">
+              Tell us what slows your team down
             </h2>
-            <p className="ct-hero-sub">
-              Ready to streamline your business with Google Workspace
-              automation? Contact us for a free consultation {"\u2014"} we'll
-              help you save time, reduce errors, and focus on what truly
-              matters.
+            <p className="text-lead text-ink-2 mt-5 max-w-[38ch]">
+              The first consultation is free. We reply within one business day.
             </p>
-          </div>
-        </div>
-
-        <div className="ct-body">
-          <div className="ct-info reveal">
-            <p className="ct-info-lead">
-              Reach out through any channel below, or fill in the form and we'll
-              respond within one business day.
-            </p>
-            <div className="ct-contact-list">
+            <Button asChild size="xl" variant="quiet" className="mt-8">
+              <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">
+                Book a Free Call
+              </a>
+            </Button>
+            <ul className="border-rule mt-10 border-t">
               {contactItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="ct-contact-item"
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
-                >
-                  <div className="ct-contact-icon">
+                <li key={item.label} className="border-rule border-b">
+                  <Link
+                    href={item.href}
+                    className="focus-ring text-ink hover:text-brand flex min-h-16 items-center gap-4 transition-colors duration-200"
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                  >
                     <Image
                       src={item.icon}
-                      alt={item.label}
+                      alt=""
                       {...iconSize(item.icon)}
+                      className="size-6 object-contain"
                       unoptimized
                     />
-                  </div>
-                  <div>
-                    <div className="ct-contact-label">{item.label}</div>
-                    <div className="ct-contact-value">{item.value}</div>
-                  </div>
-                </Link>
+                    <span className="text-soft w-18 shrink-0 text-sm">{item.label}</span>
+                    <span className="min-w-0 text-[0.9375rem] font-semibold sm:text-base [overflow-wrap:anywhere]">
+                      {item.value}
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
-            <div className="ct-divider" />
-            <div className="ct-trust">
-              &quot;We typically respond within a few hours during business
-              days. All consultations are completely free with no
-              obligation.&quot;
-            </div>
+            </ul>
           </div>
 
-          <div className="ct-form-card reveal">
-            <div className="ct-form-header">
-              <div className="ct-form-eyebrow">Free Consultation</div>
-              <div className="ct-form-title">Send Us a Message</div>
-            </div>
+          <div className="min-w-0 lg:col-span-7">
             <form onSubmit={handleSubmit} noValidate>
               {/*
                 Honeypot. Positioned off-screen rather than display:none,
@@ -182,7 +191,7 @@ export default function ContactSection() {
                 fill a visible-to-the-DOM text field. Submissions that carry a
                 value here are dropped server-side.
               */}
-              <div className="ct-hp" aria-hidden="true">
+              <div className="sr-only" aria-hidden="true">
                 <label htmlFor="ct-website">Website</label>
                 <input
                   id="ct-website"
@@ -194,83 +203,91 @@ export default function ContactSection() {
                   onChange={set("website")}
                 />
               </div>
-              <div className="ct-form-grid">
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-name">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-name">
                     Name <span>*</span>
                   </label>
-                  <input
+                  <Input
                     id="ct-name"
-                    className="ct-input"
+                    className="mt-2 h-12 rounded-sm bg-paper text-base shadow-none md:text-base"
                     type="text"
                     placeholder="Your full name"
                     required
                     value={formData.name}
                     onChange={set("name")}
+                    aria-invalid={errors.name ? true : undefined}
+                    aria-describedby={errors.name ? "ct-name-error" : undefined}
                   />
+                  <FieldError id="ct-name-error" message={errors.name} />
                 </div>
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-contact">
+                <div className="min-w-0">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-contact">
                     Contact No.
                   </label>
-                  <input
+                  <Input
                     id="ct-contact"
-                    className="ct-input"
+                    className="mt-2 h-12 rounded-sm bg-paper text-base shadow-none md:text-base"
                     type="tel"
                     placeholder="+91 XXXXX XXXXX"
                     value={formData.contactNo}
                     onChange={set("contactNo")}
+                    aria-invalid={errors.contactNo ? true : undefined}
+                    aria-describedby={errors.contactNo ? "ct-contact-error" : undefined}
                   />
+                  <FieldError id="ct-contact-error" message={errors.contactNo} />
                 </div>
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-email">
+                <div className="min-w-0">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-email">
                     Email <span>*</span>
                   </label>
-                  <input
+                  <Input
                     id="ct-email"
-                    className="ct-input"
+                    className="mt-2 h-12 rounded-sm bg-paper text-base shadow-none md:text-base"
                     type="email"
                     placeholder="you@company.com"
                     required
                     value={formData.email}
                     onChange={set("email")}
+                    aria-invalid={errors.email ? true : undefined}
+                    aria-describedby={errors.email ? "ct-email-error" : undefined}
                     suppressHydrationWarning
                   />
+                  <FieldError id="ct-email-error" message={errors.email} />
                 </div>
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-designation">
+                <div className="min-w-0">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-designation">
                     Designation
                   </label>
-                  <input
+                  <Input
                     id="ct-designation"
-                    className="ct-input"
+                    className="mt-2 h-12 rounded-sm bg-paper text-base shadow-none md:text-base"
                     type="text"
                     placeholder="e.g. CEO, Manager"
                     value={formData.designation}
                     onChange={set("designation")}
                   />
                 </div>
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-company">
+                <div className="min-w-0">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-company">
                     Company Name
                   </label>
-                  <input
+                  <Input
                     id="ct-company"
-                    className="ct-input"
+                    className="mt-2 h-12 rounded-sm bg-paper text-base shadow-none md:text-base"
                     type="text"
                     placeholder="Your company"
                     value={formData.companyName}
                     onChange={set("companyName")}
                   />
                 </div>
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-size">
+                <div className="min-w-0">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-size">
                     Company Size
                   </label>
-                  <div className="ct-select-wrap">
-                    <select
+                  <NativeSelect
                       id="ct-size"
-                      className="ct-select"
+                      className="mt-2 h-12 rounded-sm bg-paper text-base shadow-none md:text-base"
                       value={formData.companySize}
                       onChange={set("companySize")}
                     >
@@ -282,31 +299,15 @@ export default function ContactSection() {
                           {s} employees
                         </option>
                       ))}
-                    </select>
-                    <span className="ct-select-arrow">
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </span>
-                  </div>
+                    </NativeSelect>
                 </div>
-                <div className="ct-field ct-col-full">
-                  <label className="ct-label" htmlFor="ct-interest">
+                <div className="min-w-0 sm:col-span-2">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-interest">
                     Interested In
                   </label>
-                  <div className="ct-select-wrap">
-                    <select
+                  <NativeSelect
                       id="ct-interest"
-                      className="ct-select"
+                      className="mt-2 h-12 rounded-sm bg-paper text-base shadow-none md:text-base"
                       value={formData.interestedIn}
                       onChange={set("interestedIn")}
                     >
@@ -318,53 +319,50 @@ export default function ContactSection() {
                           {s}
                         </option>
                       ))}
-                    </select>
-                    <span className="ct-select-arrow">
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </span>
-                  </div>
+                    </NativeSelect>
                 </div>
-                <div className="ct-field ct-col-full">
-                  <label className="ct-label" htmlFor="ct-message">
+                <div className="min-w-0 sm:col-span-2">
+                  <label className="text-ink text-sm font-medium" htmlFor="ct-message">
                     Message <span>*</span>
                   </label>
-                  <textarea
+                  <Textarea
                     id="ct-message"
-                    className="ct-textarea"
+                    className="mt-2 min-h-36 rounded-sm bg-paper text-base shadow-none md:text-base"
                     placeholder="Tell us about your project or challenge…"
                     required
                     rows={4}
                     value={formData.message}
                     onChange={set("message")}
+                    aria-invalid={errors.message ? true : undefined}
+                    aria-describedby={errors.message ? "ct-message-error" : undefined}
                   />
+                  <FieldError id="ct-message-error" message={errors.message} />
                 </div>
               </div>
-              <button type="submit" className="ct-submit" disabled={isPending}>
+              <Button type="submit" size="xl" className="mt-7 w-full sm:w-auto" disabled={isPending} aria-busy={isPending}>
                 {isPending ? (
                   <>
-                    <span className="ct-spinner" /> Sending{"\u2026"}
+                    Sending{"\u2026"}
                   </>
                 ) : (
-                  <>Send Message </>
+                  <>Send message</>
                 )}
-              </button>
+              </Button>
             </form>
           </div>
         </div>
       </section>
       <ToastStack alerts={alerts} onClose={removeAlert} />
     </>
+  );
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="text-error mt-2 text-sm">
+      {message}
+    </p>
   );
 }
 
@@ -389,7 +387,11 @@ function ToastStack({
   return (
     <div className="ct-toast-stack">
       {alerts.map((a) => (
-        <div key={a.id} className={`ct-toast ct-toast-${a.type}`}>
+        <div
+          key={a.id}
+          className={`ct-toast ct-toast-${a.type}`}
+          role={a.type === "error" || a.type === "warning" ? "alert" : "status"}
+        >
           <div className={`ct-toast-dot ct-toast-dot-${a.type}`} />
           <span className="ct-toast-msg">{a.message}</span>
           <button
